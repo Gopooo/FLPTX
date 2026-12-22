@@ -4,6 +4,42 @@ Versioning follows [Semantic Versioning](https://semver.org). While the major
 version is 0, anything may change. Pre-releases are tagged `-alpha.N`, then
 `-beta.N`, then stable.
 
+## 0.11.0-beta.8
+- A Pro Tools session or an FL Studio project always opens as it was saved, without the edits made in FLPTX last time. They can be brought back from the Edit menu, until the next ones. FLPTX Studio sessions are still saved as you go.
+
+## 0.11.0-beta.7
+- Fixed: sounds with accents, emoji or signs like ™ in their name were missing when a zip or a copy had changed these characters ("™" that became "Ôäó", or "_"). They are found again, in the timeline, in FL Studio and in Pro Tools, and no longer listed as files the session does not know.
+
+## 0.11.0-beta.6
+- **Old takes** and **Unused takes** buttons, next to Edit: press one to see these takes in the timeline and hear them on the beat, with the takes in use muted. Press it again to go back. M and S choose what to hear meanwhile. The session, its mutes and what is sent to FL Studio or Pro Tools do not change.
+- Old takes, the ones of old playlists, are under the track they were recorded on, each one once. Drag one onto a track to use it.
+- Fixed: a take recorded in a session with no sound at all did not go on its track.
+- FLPTX Studio: the takes that were replaced are behind the Takes button, next to Mic.
+
+## 0.11.0-beta.5
+- FLPTX Studio: a new session has 8 tracks. Sounds can be dropped on any of them, the first one too.
+- Tracks: "+ Add a track" under the last one, double-click a name to rename it in place, right-click a track to rename or delete it, or to delete all the empty ones.
+- The logo is no longer in the menu bar.
+
+## 0.11.0-beta.4
+- Fixed: a file dropped on the window did nothing on Windows.
+- A new FLPTX Studio session has its Beat track from the start. The first sound goes there; the next ones go on the track they are dropped on, or on a new one when there is no room.
+
+## 0.11.0-beta.3
+- **FLPTX Studio opens directly**: it only asks where to save the session. The first beat dropped in it sets the tempo when its name gives one. Click Tempo to change it.
+- **Themes**: Dark, Light, Studio grey, Strawberry, Tangerine, Lime, Ocean, Grape, Midnight, Mono, Cream and Rose, with the button at the top right or in the View menu.
+
+## 0.11.0-beta.2
+- New logo and app icon.
+- **FLPTX Studio** is the name of the recording mode (first screen and File menu). A beat can be dropped on its form, or straight on the timeline of a session made there: it starts on the bar it is dropped on, and at the start in an empty session.
+- A sound dropped on a Pro Tools session or an FL Studio project no longer starts a new session.
+
+## 0.11.0-beta.1
+- **Record in FLPTX**: File, New session. Choose a beat, check its tempo, and record on Lead, Doubles and Ad-libs. Press R on a track, then the red button (F12); space stops. Select a part first to redo only that part. Takes are WAV, 24-bit 48 kHz, without any effect, and a take that is covered by another stays in Unused takes.
+- **Takes land in time**: Mic, Measure the delay plays clicks and listens to them through the microphone, once per sound card. A count-in of 0, 1 or 2 bars, a level meter, and a warning when the voice is too loud or the computer could not keep up.
+- **.flptx sessions**: a folder with the session and its Audio Files. Send it to Pro Tools or FL Studio, as stems, or as a bounce. Track, Pack the project makes one zip of it that FLPTX opens directly.
+- To hear yourself while you record, use Direct Monitor on the sound card: FLPTX does not play your voice back.
+
 ## 0.10.0-beta.33
 - First public beta.
 - Playback: less crackling on slow computers (a larger audio buffer, more sound prepared ahead), and a fader raised too far bends the sound instead of cutting it off.

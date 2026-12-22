@@ -35,7 +35,7 @@ type Settings struct {
 	Plugins string
 	// NoPlaceholders leaves out the plug-ins FL cannot load instead of naming them in the mixer.
 	NoPlaceholders bool
-	Theme          string // "dark" or "light"
+	Theme          string // one of those of the window: "dark", "light"...
 }
 
 // Defaults are the settings of a first start.

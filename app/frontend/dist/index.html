@@ -96,6 +96,7 @@ body.busy .btn.second { opacity: .5; cursor: progress; }
 .rhead { padding: 0 4px 6px; font-size: 12px; color: var(--soft); min-height: 21px; } .rhead b { color: var(--text); }
 .rbox { flex: 1; min-height: 0; display: flex; border: 1px solid var(--border); } .rview { flex: 1; min-width: 0; position: relative; overflow: auto; } .rview canvas, .rbox > canvas { display: block; }
 .rbox > canvas { flex: none; width: 52px; } #rlVel { flex: none; margin-left: 53px; height: 38px; display: block; }
+.hnew { margin: 14px 0 4px; } body.isproj #plTempo { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .rph { position: absolute; top: 0; width: 1px; background: #ff5b5b; pointer-events: none; display: none; }
 .mixview { display: none; flex: 1; min-height: 0; gap: 12px; }
 .mixview.on { display: flex; }
@@ -175,7 +176,7 @@ body.busy .btn.second { opacity: .5; cursor: progress; }
 ::-webkit-scrollbar-corner { background: transparent; }
 
 /* player: an edit window. Grey surfaces, square corners, one colour per track */
-:root { --d-bar: #2b2e34; --d-bar2: #23262b; --d-head: #33363d; --d-sel: #454a55; --d-cell: #26292f; --d-line: #15171a; --d-text: #e4e6ea; --d-dim: #9aa0ab;
+:root { --tool: #3f8fe0; --d-bar: #2b2e34; --d-bar2: #23262b; --d-head: #33363d; --d-sel: #454a55; --d-cell: #26292f; --d-line: #15171a; --d-text: #e4e6ea; --d-dim: #9aa0ab;
   --d-btn: #3d4149; --d-btnh: #4b505a; --d-lcd: #0c100d; --d-lcdt: #7ee08a; --d-ruler: #2a2d33; }
 :root[data-theme=light] { --d-bar: #c3c6cb; --d-bar2: #b4b8be; --d-head: #d3d5d9; --d-sel: #f1f3f6; --d-cell: #e6e7ea; --d-line: #8b9098; --d-text: #1b1e23; --d-dim: #50565f;
   --d-btn: #e4e6e9; --d-btnh: #f6f7f8; --d-ruler: #dcdee1; }
@@ -193,7 +194,7 @@ body.busy .btn.second { opacity: .5; cursor: progress; }
 .dbtn svg { width: 14px; height: 14px; fill: currentColor; display: block; }
 .dbtn:disabled { opacity: .4; cursor: default; }
 .dbtn.play { min-width: 44px; } .dbtn.play.on { background: #35b455; color: #06210d; }
-.dbtn.on { background: #3f8fe0; color: #fff; }
+.dbtn.on { background: var(--tool); color: #fff; }
 .dbtn.go { background: var(--grad); color: #fff; border-color: transparent; }
 .dgrp .dbtn + .dbtn { margin-left: -1px; } .dgrp .dbtn { border-radius: 0; } .dgrp .dbtn:first-child { border-radius: 4px 0 0 4px; } .dgrp .dbtn:last-child { border-radius: 0 4px 4px 0; } .dgrp .dbtn:only-child { border-radius: 4px; }
 .lcd { display: grid; grid-template-columns: auto auto; column-gap: 16px; align-content: center; background: var(--d-lcd); color: var(--d-lcdt); border: 1px solid var(--d-line); border-radius: 7px; padding: 3px 12px; font-variant-numeric: tabular-nums; font-size: 11px; }
@@ -240,7 +241,8 @@ body.plfull .dfoot { display: none; }
 /* ---- the window: one menu bar, the edit window, a panel at the bottom ---- */
 body { padding: 0; gap: 0; }
 .topbar { flex: none; height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 10px; background: var(--panel); border-bottom: 1px solid var(--border); }
-.topbar img { height: 30px; margin-right: 8px; }
+#tkBox .on { background: #f08a24; color: #1d0f00; } #tkBox .none { opacity: .45; } body.isproj #tkBox { display: none; } #recBox #tkUn.on { background: #f08a24; color: #1d0f00; } #recBox #tkUn.none { opacity: .45; } #tkBox .dbtn { padding: 0 9px; }
+.rnm { width: 100%; min-width: 0; font: inherit; font-weight: 700; color: var(--text); background: var(--field); border: 1px solid var(--orange); border-radius: 4px; padding: 1px 4px; outline: 0; box-sizing: border-box; } .dadd { display: block; margin: 8px; height: 28px; width: 146px; border-radius: 6px; border: 1px dashed var(--d-dim); background: none; color: var(--d-dim); font-size: 12px; font-weight: 600; } .dadd:hover { background: var(--d-btn); color: var(--d-text); } .hbox .word { font-size: 30px; font-weight: 800; letter-spacing: .08em; margin: 2px 0 14px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; } .hnew .hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; } .hnew { flex-direction: column; align-items: center; gap: 0 !important; }
 .mb { background: none; padding: 5px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; } .mb:hover, .mb.on { background: var(--hover); } .mb:focus-visible { outline: 2px solid var(--purple); }
 .topbar .sess { flex: 1; text-align: center; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 14px; background: none; border: 0; min-height: 0; color: var(--text); } .topbar .sess.empty { color: var(--muted); font-weight: 400; }
 .topbar .ver { color: var(--muted); font-size: 11px; margin-right: 6px; }
@@ -268,7 +270,14 @@ body.nosession #plToFL, body.nosession #plBounce { display: none; } .topbar #plT
 .warnbar.on { display: flex; }
 .warnbar span { flex: 1; min-width: 0; }
 #wbMore { padding: 4px 10px; border-radius: 5px; background: var(--btn); white-space: nowrap; }
-body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder { display: none; }
+#recBox, #createPT, .mb.pj, .dhead .ms .r { display: none; } body.isproj #recBox { display: flex; } body.isproj #createPT, body.isproj .mb.pj, body.isproj .dhead .ms .r { display: inline-block; }
+body.isproj .actions { flex-wrap: wrap; } body.isproj .actions .primary { flex: 1 1 40%; } #createPT { background: linear-gradient(90deg, #2f7de0, #6a49e8); }
+#rcGo svg { fill: #ef4a3a; } #rcGo.on { background: #ef4a3a; } #rcGo.on svg { fill: #fff; animation: rcb 1s infinite; } @keyframes rcb { 50% { opacity: .35; } }
+.rcm { height: 10px; background: var(--d-lcd); border-radius: 3px; overflow: hidden; margin: 8px 2px 0; } .rcm i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #35c25a, #35c25a); } .rcm.hot i { background: #ef4a3a; }
+.dhead .ms .r.on { background: #ef4a3a; color: #fff; } body.recording .dheads, body.recording .dview, body.recording .druler, body.recording .duni, body.recording .dock, body.recording .topbar, body.recording .pgrp:not(.tr):not(#recBox) { pointer-events: none; opacity: .92; } body.recording #rcSet, body.recording #tkUn { pointer-events: none; opacity: .5; }
+.thm { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; } .thm button { display: flex; align-items: center; gap: 9px; padding: 7px; border-radius: 8px; border: 2px solid var(--border); background: var(--btn); font-size: 12.5px; font-weight: 600; text-align: left; } .thm button:hover { background: var(--hover); } .thm button.on { border-color: var(--orange); } .thm i { width: 40px; height: 26px; border-radius: 5px; flex: none; position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,.4); } .thm i::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--b); } .thm i::after { content: ''; position: absolute; left: 6px; right: 9px; bottom: 5px; height: 7px; border-radius: 2px; background: var(--g); }
+.rset { width: auto; padding: 4px 2px; } .rset label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 9px; font-size: 12.5px; } .rset select, .rset input { width: 190px; box-sizing: border-box; padding: 5px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--field); color: var(--text); font: inherit; } .rset p { margin: 4px 0 9px; font-size: 12px; line-height: 1.45; color: var(--soft); } .rset .rcm { margin: 0 0 10px; }
+body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder, body.isproj #cvTakes, body.isproj #cvFolder { display: none; }
 /* bottom panel */
 .dock { flex: none; display: none; flex-direction: column; background: var(--bg); border-top: 1px solid var(--d-line); min-height: 120px; position: relative; } .dock.on { display: flex; }
 .dgrip { position: absolute; left: 0; right: 0; top: -4px; height: 8px; cursor: ns-resize; z-index: 6; } .dgrip:hover { background: color-mix(in srgb, var(--purple) 50%, transparent); }
@@ -291,12 +300,11 @@ body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder { display: none; }
 </head>
 <body class="nosession">
 <div class="topbar">
-  <img src="logo.png" alt="FLPTX">
-  <button class="mb" data-menu="file">File</button><button class="mb" data-menu="convert">Convert</button><button class="mb" data-menu="view">View</button><button class="mb" id="menu">Options</button>
+  <button class="mb" data-menu="file">File</button><button class="mb" data-menu="convert">Convert</button><button class="mb pj" data-menu="track">Track</button><button class="mb" data-menu="view">View</button><button class="mb" id="menu">Options</button>
   <div class="sess field empty" id="path">No session open</div>
   <button class="dbtn low" id="plBounce">Bounce this mix</button><button class="dbtn go" id="plToFL" title="Choose what to create">Send to FL Studio</button>
   <span class="ver" id="ver"></span>
-  <button class="icon" id="theme" aria-label="Light or dark mode"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 3a9 9 0 1 0 0 18zM12 3v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button>
+  <button class="icon" id="theme" aria-label="Themes" title="Themes"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 3a9 9 0 1 0 0 18zM12 3v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button>
 </div>
 <section class="view on" id="player">
   <div class="warnbar" id="warnbar" role="alert"><span></span><button id="wbMore">Details</button><button class="xb" id="wbClose" aria-label="Close">×</button></div>
@@ -323,9 +331,9 @@ body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder { display: none; }
     <div class="lcd two">
       <label>Grid <select id="plGrid" title="Grid value"></select></label>
       <label>Nudge <select id="plNudge" title="How far the + and - keys move clips"></select></label>
-      <div class="lcur"><span id="plTempo"></span></div>
+      <div class="lcur"><span id="plTempo" title="Tempo of the session"></span></div>
     </div>
-    <div class="pgrp col">
+    <div class="pgrp col tr">
       <div class="dgrp">
         <button class="dbtn" id="plStop" title="Back to the start (Enter)" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
         <button class="dbtn" id="plRew" title="Back one bar" aria-label="Back one bar"><svg viewBox="0 0 24 24"><path d="M12 5v14L3 12zM21 5v14l-9-7z"/></svg></button>
@@ -334,10 +342,18 @@ body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder { display: none; }
       </div>
       <div class="dgrp fill"><button class="dbtn low" id="plLoop" title="Loop the selection (L)">Loop</button><button class="dbtn low" id="plClick" title="Metronome (7)">Click</button><button class="dbtn low" id="plFollow" title="Keep the playhead in sight">Follow</button></div>
     </div>
+    <div class="pgrp col" id="recBox">
+      <div class="dgrp"><button class="dbtn" id="rcGo" title="Record on the track that is armed (F12). Space stops" aria-label="Record"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg></button><button class="dbtn" id="rcSet" title="Microphone, count-in and delay">Mic</button></div>
+      <div class="rcm" title="Level of the microphone"><i id="rcLv"></i></div>
+    </div>
     <div class="mmeter" title="Level of the mix"><canvas id="plMm" width="16" height="46"></canvas></div>
     <span class="grow"></span>
+    <div class="pgrp col" id="tkBox">
+      <div class="dgrp fill"><button class="dbtn" id="tkOld" title="Hear the old takes: the ones of old playlists. The beat stays on, the takes in use are muted. Press again to go back">Old takes</button></div>
+      <div class="dgrp fill"><button class="dbtn low" id="tkUn" title="Hear the unused takes: recorded, but placed nowhere. The beat stays on, the takes in use are muted. Press again to go back">Unused takes</button></div>
+    </div>
     <div class="pgrp col">
-      <div class="dgrp"><button class="dbtn" id="plUndo" title="Undo (Ctrl + Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 4L3 10l6 6v-4h5a4 4 0 0 1 0 8h-3v2h3a6 6 0 0 0 0-12H9z"/></svg></button><button class="dbtn" id="plRedo" title="Redo (Ctrl + Shift + Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 4l6 6-6 6v-4h-5a4 4 0 0 0 0 8h3v2h-3a6 6 0 0 1 0-12h5z"/></svg></button><button class="dbtn" id="plEdit" title="All the edits, with their keys">Edit</button><button class="dbtn" id="plTakes" title="Show or hide the unused takes, at the place they were recorded">Takes</button><button class="dbtn" id="plFull" title="Full screen (Esc to leave)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
+      <div class="dgrp"><button class="dbtn" id="plUndo" title="Undo (Ctrl + Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 4L3 10l6 6v-4h5a4 4 0 0 1 0 8h-3v2h3a6 6 0 0 0 0-12H9z"/></svg></button><button class="dbtn" id="plRedo" title="Redo (Ctrl + Shift + Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 4l6 6-6 6v-4h-5a4 4 0 0 0 0 8h3v2h-3a6 6 0 0 1 0-12h5z"/></svg></button><button class="dbtn" id="plEdit" title="All the edits, with their keys">Edit</button><button class="dbtn" id="plFull" title="Full screen (Esc to leave)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
       <div class="dgrp fill" id="plH"><button class="dbtn low" data-h="30" title="Small tracks">S</button><button class="dbtn low" data-h="64" title="Medium tracks">M</button><button class="dbtn low" data-h="112" title="Large tracks">L</button><button class="dbtn low" id="plFit" title="See the whole song">Fit</button></div>
     </div>
   </div>
@@ -394,7 +410,7 @@ body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder { display: none; }
     <button class="mode" data-mixer="0"><i class="dot"></i><div><b>Tracks only</b><small>Clips in the right place with their clip gain, one mixer track each. No effects, no fader levels.</small></div></button>
     <button class="mode" data-mixer="1"><i class="dot"></i><div><b>Tracks + effects</b><small>Pro Tools volumes and automation, buses and sends, FL effects for the plug-ins.</small></div></button>
   </div>
-  <div class="actions"><button class="primary" id="create"><i class="fill"></i><span class="txt">Create FL Studio project</span></button><button class="btn second" id="stems" title="One WAV per track, all starting at 0:00, with edits, clip gain and fades">Export stems</button></div>
+  <div class="actions"><button class="primary" id="create"><i class="fill"></i><span class="txt">Create FL Studio project</span></button><button class="primary" id="createPT"><span class="txt">Create Pro Tools session</span></button><button class="btn second" id="stems" title="One WAV per track, all starting at 0:00, with edits, clip gain and fades">Export stems</button></div>
   <div class="more"><span id="cvNote"></span><button id="cvBounce">Bounce the mix</button><button id="cvTakes" title="Tracks only, with every unused take on muted tracks. Starts from the Pro Tools session, without your edits">FL project with unused takes</button><button id="cvFolder">Whole folder</button><button id="cvOpt">More options</button></div>
   <div class="box"><pre class="out" id="result"></pre></div>
 </section>
@@ -403,6 +419,7 @@ body.isfl .modes, body.isfl #cvTakes, body.isfl #cvFolder { display: none; }
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const App = () => window.go.main.App;
+const REC = { on: false, row: -1, stream: null, S: 0, E: Infinity, tS: null, dropAt: -1 };
 let cfg = {}, page = 1, busy = false, files = {}, curPath = '', curKey = '', quick = false;
 
 function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
@@ -413,9 +430,9 @@ function show(id, text) { $(id).textContent = text; }
 function home(state, text) { // '' hides it; 'open', 'loading', 'error'
   const h = $('#home'); h.dataset.s = state; h.classList.toggle('on', !!state); if (!state) return;
   if (state === 'loading') { $('#hbox').innerHTML = `<h1>${esc(text)}</h1><p>Reading the audio and drawing the waveforms. The first time takes longer for an FL Studio project</p><div class="hbar"><i id="hfill"></i></div><div class="hbtns"><button class="b" id="hNow">Convert now</button></div>`; $('#hNow').onclick = openConvert; return; }
-  $('#hbox').innerHTML = `<img src="logo.png" alt=""><h1>${state === 'error' ? 'This session could not be opened' : 'Open a session or a project'}</h1><p>${esc(text || 'Drop a Pro Tools session (.ptx, its folder or a .zip) or an FL Studio project (.flp) here. Your files are never changed.')}</p>
-    <div class="hdrop"><div class="hbtns"><button class="a" id="hOpen">Open in the editor</button><button class="b" id="hConv">Convert straight</button></div><button class="hlink" id="hFold">Choose a project folder instead</button></div><div class="hrec" id="hrec"></div>`;
-  $('#hOpen').onclick = pickFile; $('#hConv').onclick = async () => { quick = true; if (!await pickFile()) quick = false; }; $('#hFold').onclick = pickFolder;
+  $('#hbox').innerHTML = `<img src="logo.png" alt=""><div class="word">FLPTX</div><h1>${state === 'error' ? 'This session could not be opened' : 'Open a session or a project'}</h1><p>${esc(text || 'Drop a Pro Tools session (.ptx, its folder or a .zip), an FL Studio project (.flp) or a FLPTX session (.flptx) here. Your files are never changed.')}</p>
+    <div class="hdrop"><div class="hbtns"><button class="a" id="hOpen">Open in the editor</button><button class="b" id="hConv">Convert straight</button></div><button class="hlink" id="hFold">Choose a project folder instead</button></div><div class="hnew hbtns"><button class="b" id="hNew"><svg viewBox="0 0 24 24" width="13" height="13" fill="#ef4a3a" style="vertical-align:-1px;margin-right:7px"><circle cx="12" cy="12" r="9"/></svg>FLPTX Studio</button><p class="hint">Record on a beat. You can also drop the beat here</p></div><div class="hrec" id="hrec"></div>`;
+  $('#hOpen').onclick = pickFile; $('#hNew').onclick = () => recNew(); $('#hConv').onclick = async () => { quick = true; if (!await pickFile()) quick = false; }; $('#hFold').onclick = pickFolder;
   App().Recents().then(r => { if (!(r || []).length || h.dataset.s === 'loading') return; $('#hrec').innerHTML = '<h2>Last sessions</h2>' + r.slice(0, 6).map((x, i) => `<button data-r="${i}" title="${attr(x.Path)}"><b>${esc(x.Name)}</b><span><bdi dir="ltr">${esc(x.Dir)}</bdi></span></button>`).join(''); $$('#hrec button').forEach(b => b.onclick = () => openPath(r[+b.dataset.r].Path)); });
 }
 async function pickFile() { return loaded(await App().PickSession()); }
@@ -425,7 +442,7 @@ async function loaded(r) {
   if (!r || (!r.Path && !r.Error)) return false;
   if (r.Error) { if (PL.view) { plSay(r.Error.replace(/\n/g, ' ')); show('#result', r.Error); sheet(true); } else home('error', r.Error); quick = false; return false; }
   $('#warnbar span').textContent = r.Warn || ''; $('#warnbar').classList.toggle('on', !!r.Warn); canRender = !!r.Render; hasFL = !!r.HasFL;
-  setKind(!!r.FL); curPath = r.Path; curKey = r.Key || ''; const f = $('#path'); f.textContent = r.Name.replace(/\.(ptx|flp)$/i, ''); f.title = r.Path; f.classList.remove('empty');
+  setKind(!!r.FL, r.Project); curPath = r.Path; curKey = r.Key || ''; const f = $('#path'); f.textContent = r.Name.replace(/\.(ptx|flp|flptx)$/i, ''); f.title = r.Path; f.classList.remove('empty');
   document.body.classList.remove('nosession'); show('#result', r.Summary); strips = [];
   if (quick) { quick = false; home('loading', r.Name); afterDone = () => plOpen(); sheet(true); return true; } // the editor loads once the choice is made
   plOpen(); if (dockOn()) loadPage(page); return true;
@@ -437,20 +454,20 @@ let canRender = false, hasFL = false;
 async function stemsFL() {
   if (busy) return; plStopAudio(); const ed = edEdited(), m = await App().StemsFL(ed); if (!m) return;
   if (!m.startsWith('FL Studio is playing')) { show('#result', m); sheet(true); return; }
-  if (canRender && !ed) afterDone = async () => { const t = lastDone; await openPath(curPath); show('#result', t); sheet(true); };
+  if (canRender && !ed) afterDone = async () => { const t = lastDone; PL.again = true; await openPath(curPath); show('#result', t); sheet(true); };
 }
 async function renderFL() {
   if (busy) return; plStopAudio(); const m = await App().RenderFL(); if (!m) return;
   if (!m.startsWith('FL Studio is playing')) { show('#result', m); sheet(true); return; }
-  plSay(m); afterDone = async () => { const t = lastDone; sheet(false); if (t.startsWith('Nothing')) { show('#result', t); sheet(true); return; } await openPath(curPath); plSay(t); };
+  plSay(m); afterDone = async () => { const t = lastDone; sheet(false); if (t.startsWith('Nothing')) { show('#result', t); sheet(true); return; } PL.again = true; await openPath(curPath); plSay(t); };
 }
 let lastDone = '';
-let afterDone = null, isFL = false;
-function setKind(fl) { isFL = fl; document.body.classList.toggle('isfl', fl); $('#plToFL').textContent = fl ? 'Send to Pro Tools' : 'Send to FL Studio'; $('#create .txt').textContent = createText(); }
+let afterDone = null, isFL = false, isProj = false;
+function setKind(fl, proj) { isFL = fl; isProj = !!proj; document.body.classList.toggle('isfl', fl); document.body.classList.toggle('isproj', isProj); if (!isProj) recClose(); { const b = $('#tkUn'); $(isProj ? '#recBox .dgrp' : '#tkBox .dgrp:last-child').append(b); b.textContent = isProj ? 'Takes' : 'Unused takes'; b.classList.toggle('low', !isProj); } $('#plToFL').textContent = isProj ? 'Send it...' : fl ? 'Send to Pro Tools' : 'Send to FL Studio'; $('#create .txt').textContent = createText(); }
 const createText = () => isFL ? 'Create Pro Tools session' : 'Create FL Studio project';
 function sheet(on) { $('#convert').classList.toggle('on', on); shade(); if (on) cvNote(); else if (!busy) runAfter(); }
 function runAfter() { const f = afterDone; afterDone = null; if (f) f(); }
-function cvNote() { show('#cvNote', edEdited() ? 'Your edits are in the project, stems and bounce' : ''); }
+function cvNote() { show('#cvNote', isProj ? 'Clean takes, no effects: ready for an engineer' : edEdited() ? 'Your edits are in the project, stems and bounce' : ''); }
 function openConvert() { if (needSession()) { plStopAudio(); sheet(true); } }
 function drawer(on) { $('#drawer').classList.toggle('on', on); shade(); }
 function shade() { $('#shade').classList.toggle('on', $('#convert').classList.contains('on') || $('#drawer').classList.contains('on')); }
@@ -461,7 +478,7 @@ async function toFL() { if (busy || !needSession()) return; plStopAudio(); const
 async function toStems() { if (busy || !needSession()) return; plStopAudio(); const m = await App().ExportStems(edEdited()); if (m) show('#result', m); }
 async function toTakes() { if (busy || isFL || !needSession()) return; const m = await App().Convert(true); if (m) show('#result', m); }
 async function toFolder() { if (busy) return; const m = await App().ConvertFolder(); if (m) { show('#result', m); sheet(true); } }
-$('#create').onclick = toFL; $('#stems').onclick = toStems; $('#cvTakes').onclick = toTakes; $('#cvFolder').onclick = toFolder; $('#cvOpt').onclick = () => drawer(true); $('#cvBounce').onclick = () => { if (busy) return; const r = $('#cvBounce').getBoundingClientRect(); menuAt(bounceMenu().map(m => Array.isArray(m) ? [m[0], '', () => { sheet(false); m[2](); }] : m), r.left, r.bottom + 4); };
+$('#create').onclick = toFL; $('#createPT').onclick = async () => { if (busy) return; plStopAudio(); const m = await App().ToProTools(true); if (m) show('#result', m); }; $('#stems').onclick = toStems; $('#cvTakes').onclick = toTakes; $('#cvFolder').onclick = toFolder; $('#cvOpt').onclick = () => drawer(true); $('#cvBounce').onclick = () => { if (busy) return; const r = $('#cvBounce').getBoundingClientRect(); menuAt(bounceMenu().map(m => Array.isArray(m) ? [m[0], '', () => { sheet(false); m[2](); }] : m), r.left, r.bottom + 4); };
 
 // ---- menus
 let menuList = [];
@@ -474,11 +491,12 @@ function menuAt(list, x, y) { // [label, key, function, checked, second line], 0
 $('#plMenu').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = menuList[+b.dataset.c][2]; plMenuOff(); f(); };
 document.addEventListener('mousedown', e => { if (!e.target.closest('#plMenu') && !e.target.closest('#plEdit') && !e.target.closest('.mb')) plMenuOff(); if (!e.target.closest('#plPop')) $('#plPop').classList.remove('on'); });
 const MENUS = {
-  async file() { const r = (await App().Recents()) || []; return [['Open a session...', 'Ctrl O', pickFile], ['Open a project folder...', '', pickFolder], ...(r.length ? [0, 'Last sessions', ...r.slice(0, 8).map(x => [x.Name, '', () => openPath(x.Path), false, x.Dir])] : []), ...(curPath ? [0, ['Save a report of the session...', '', saveReport]] : [])]; },
-  convert() { return [[isFL ? 'Convert: Pro Tools or stems...' : 'Convert: FL Studio or stems...', 'Ctrl Enter', openConvert], ...(isFL ? [] : [0, ['FL project with the unused takes (muted)...', '', toTakes]]), ['One WAV per track (stems)...', '', toStems], 0, ...bounceMenu(), 0, ...(isFL && hasFL ? [['Stems, dry and with effects, by FL Studio...', '', stemsFL], ...(canRender ? [['Audio for the instruments, played by FL Studio...', '', renderFL]] : []), 0] : []), ['A whole folder of sessions...', '', toFolder]]; },
+  track() { return [...trackItems(recRow()), 0, ['Add a sound...', '', () => recImport()], ['Tempo...', '', recTempo], 0, ['Record', 'F12', recToggle], ['Microphone, count-in and delay...', '', recSettings], 0, ['Pack the project in one file...', '', async () => { if (busy) return; plStopAudio(); const m = await App().ProjectPack(); if (m) { show('#result', m); sheet(true); } }]]; },
+  async file() { const r = (await App().Recents()) || []; return [['FLPTX Studio: new session...', '', () => recNew()], ['Open a session...', 'Ctrl O', pickFile], ['Open a project folder...', '', pickFolder], ...(r.length ? [0, 'Last sessions', ...r.slice(0, 8).map(x => [x.Name, '', () => openPath(x.Path), false, x.Dir])] : []), ...(curPath ? [0, ['Save a report of the session...', '', saveReport]] : [])]; },
+  convert() { return [[isProj ? 'Send to Pro Tools, FL Studio or stems...' : isFL ? 'Convert: Pro Tools or stems...' : 'Convert: FL Studio or stems...', 'Ctrl Enter', openConvert], ...(isFL || isProj ? [] : [0, ['FL project with the unused takes (muted)...', '', toTakes]]), ['One WAV per track (stems)...', '', toStems], 0, ...bounceMenu(), 0, ...(isFL && hasFL ? [['Stems, dry and with effects, by FL Studio...', '', stemsFL], ...(canRender ? [['Audio for the instruments, played by FL Studio...', '', renderFL]] : []), 0] : []), ['A whole folder of sessions...', '', toFolder]]; },
   view() { const d = n => dockOn() && page === n, T = ED.tool; return [['Mixer', 'Ctrl =', () => dock(1)], ['Notes (piano roll)', '', () => dock(5)], ['Plug-ins', '', () => dock(4)], ['Audio files', '', () => dock(2)], ['Unused takes', '', () => dock(3)], ['Session', '', () => dock(0)]].map((x, i) => [...x, d([1, 5, 4, 2, 3, 0][i])]).concat([0,
-    ['Inserts and I/O columns', '', () => { PL.cols = !PL.cols; store('plCols', PL.cols ? '1' : '0'); plResize(); }, PL.cols], ['Unused takes in the timeline', '', () => $('#plTakes').onclick(), PL.showTakes], ['Follow the playhead', '', () => $('#plFollow').onclick(), PL.follow], 0,
-    ['Light mode', '', () => $('#theme').onclick(), document.documentElement.dataset.theme === 'light'], ['Full screen', 'F11', () => plFull(!document.body.classList.contains('plfull')), document.body.classList.contains('plfull')]]); } };
+    ['Inserts and I/O columns', '', () => { PL.cols = !PL.cols; store('plCols', PL.cols ? '1' : '0'); plResize(); }, PL.cols], ['Hear the old takes', '', () => hear('old'), !!PL.hear && PL.hear.mode === 'old'], ['Hear the unused takes', '', () => hear('unused'), !!PL.hear && PL.hear.mode === 'unused'], ['Follow the playhead', '', () => $('#plFollow').onclick(), PL.follow], 0,
+    ['Themes...', '', themeMenu], ['Full screen', 'F11', () => plFull(!document.body.classList.contains('plfull')), document.body.classList.contains('plfull')]]); } };
 async function openMenu(b) { const l = await MENUS[b.dataset.menu](), r = b.getBoundingClientRect(); plMenuOff(); b.classList.add('on'); menuAt(l, r.left, r.bottom + 3); }
 $$('.mb[data-menu]').forEach(b => { b.onclick = () => b.classList.contains('on') ? plMenuOff() : openMenu(b); b.onmouseenter = () => { if ($$('.mb.on').length && !b.classList.contains('on')) openMenu(b); }; });
 
@@ -500,7 +518,7 @@ let wantStrips = null;
 async function needStrips() { if (strips.length) return strips; if (!wantStrips) wantStrips = App().MixerStrips().then(s => { strips = s || []; wantStrips = null; }); await wantStrips; return strips; }
 const trackOf = m => PL.view ? PL.view.Tracks.findIndex(t => t.Mix === m && !t.Take) : -1;
 function stripNow(m) { // what a strip shows now: the track's or the bus's own state
-  const s = strips[m], i = trackOf(m); if (i >= 0) { const st = PL.state[i], t = PL.view.Tracks[i]; return { i, db: s.DB <= -144 ? -144 : s.DB + st.vol, vol: st.vol, mute: st.mute, solo: st.solo, pan: st.pan, chg: st.pan !== t.Pan, fix: t.Stereo || t.PanAuto }; }
+  const s = strips[m], i = trackOf(m); if (i >= 0) { const st = PL.state[i], t = PL.view.Tracks[i]; return { i, db: s.DB <= -144 ? -144 : s.DB + st.vol, vol: st.vol, mute: muteOf(i).mute, solo: muteOf(i).solo, pan: st.pan, chg: st.pan !== t.Pan, fix: t.Stereo || t.PanAuto }; }
   const b = PL.bus[m] || { vol: 0, mute: s.Muted }; return { i, db: s.DB <= -144 ? -144 : s.DB + b.vol, vol: b.vol, mute: b.mute, pan: s.Pan * 100, fix: true };
 }
 function plugCard(p, i, hl) {
@@ -536,7 +554,7 @@ function stripSync(m) {
 }
 function headSync(i) {
   const h = $(`.dhead[data-i="${i}"]`); if (!h) return; const st = PL.state[i], t = PL.view.Tracks[i];
-  h.classList.toggle('off', st.mute); h.querySelector('.m').classList.toggle('on', st.mute); h.querySelector('.ms .s').classList.toggle('on', st.solo);
+  const mo = muteOf(i); h.classList.toggle('off', mo.mute); h.querySelector('.m').classList.toggle('on', mo.mute); h.querySelector('.ms .s').classList.toggle('on', mo.solo);
   const v = h.querySelector('.vol'); v.classList.toggle('chg', !!st.vol); v.querySelector('b').textContent = dbText(plVol(t, st)) + (t.Auto ? ' a' : ''); if (!t.Stereo && !t.PanAuto) { const p = h.querySelector('.pan'); p.classList.toggle('chg', st.pan !== t.Pan); p.querySelector('b').textContent = panText(st.pan); }
 }
 function trackSync(i) { headSync(i); const m = PL.view.Tracks[i].Mix; if (m >= 0) stripSync(m); PL.dirty = true; }
@@ -551,7 +569,7 @@ function renderDetail(hl) {
 function pickStrip(m, hl) { selStrip = m; $$('.strip.sel').forEach(x => x.classList.remove('sel')); const d = $(`.strip[data-i="${m}"]`); if (d) d.classList.add('sel'); renderDetail(hl); }
 $('#strips').addEventListener('click', e => {
   const d = e.target.closest('.strip'); if (!d || !PL.view) return; const m = +d.dataset.i, i = trackOf(m), ins = e.target.closest('.s-ins div'), b = e.target.closest('.ms button');
-  if (b) { const mute = b.classList.contains('m'); if (i >= 0) { const st = PL.state[i]; if (mute) st.mute = !st.mute; else st.solo = !st.solo; trackSync(i); plSend(i); } else { PL.bus[m].mute = !PL.bus[m].mute; stripSync(m); busSend(m); } edSave(); return; }
+  if (b) { const mute = b.classList.contains('m'); if (i >= 0) { muteTap(i, mute); return; } else { PL.bus[m].mute = !PL.bus[m].mute; stripSync(m); busSend(m); } edSave(); return; }
   if (e.target.closest('.s-tr,.s-pan:not(.fix)')) return;
   pickStrip(m, ins ? +ins.dataset.k : undefined); if (ins && $('#dock').classList.contains('low')) plugPop(m, +ins.dataset.k, e.clientX, e.clientY);
   if (i >= 0 && !ins) { edSelect(ED.sel.a, ED.sel.b, [i]); const r = PL.rows.indexOf(i), vw = $('#plView'); if (r >= 0 && (r * PL.rowH < vw.scrollTop || (r + 1) * PL.rowH > vw.scrollTop + vw.clientHeight)) vw.scrollTop = r * PL.rowH - 20; }
@@ -570,7 +588,7 @@ $$('#mixmode button').forEach(b => b.onclick = () => { mixMode = b.dataset.m; st
 
 function base(n) { return String(n).split(/[\\/]/).pop(); }
 function clipsOf(name) { const v = PL.view; if (!v) return []; const src = new Set(v.Sources.map((s, i) => s.Key.split('|').some(k => base(k) === base(name)) ? i : -1)); return ED.clips.flatMap((l, i) => l.filter(c => src.has(c.Src)).map(c => ({ i, c }))); }
-function showClips(l) { if (l.some(x => !PL.rows.includes(x.i))) { PL.showTakes = true; plRows(); } edPick(l.map(x => x.c.id)); plShow(l[0].c.Start); const vw = $('#plView'), r = PL.rows.indexOf(l[0].i); if (r * PL.rowH < vw.scrollTop || (r + 1) * PL.rowH > vw.scrollTop + vw.clientHeight) vw.scrollTop = r * PL.rowH - 20; }
+async function showClips(l) { const far = l.find(x => !PL.rows.includes(x.i)); if (far) { await hear(PL.view.Tracks[far.i].Old ? 'old' : 'unused', true); if (!PL.rows.includes(far.i)) return; } edPick(l.map(x => x.c.id)); plShow(l[0].c.Start); const vw = $('#plView'), r = PL.rows.indexOf(l[0].i); if (r * PL.rowH < vw.scrollTop || (r + 1) * PL.rowH > vw.scrollTop + vw.clientHeight) vw.scrollTop = r * PL.rowH - 20; }
 async function renderPlugins(out) {
   const rows = (await App().Plugins()) || []; if (!rows.length) { out.textContent = 'No plug-ins in this session.'; return; }
   const total = rows.reduce((a, r) => a + r.Uses, 0);
@@ -590,15 +608,15 @@ async function renderFiles(out) {
   out.querySelectorAll('[data-n]').forEach(t => { const r = rows[+t.dataset.n]; t.onclick = () => { const l = clipsOf(r.Name); if (l.length) { showClips(l); plSay(`${r.Name}: ${l.length} clip${l.length > 1 ? 's' : ''}`); } else plSay(`${r.Name} is not in the timeline`); }; t.ondblclick = async () => plSay(await App().OpenTake(r.Name)); });
 }
 async function renderTakes(out) {
-  const v = PL.view, l = v ? v.Tracks.flatMap((t, i) => t.Take ? ED.orig[i].map(c => ({ i, c })) : []).sort((a, b) => a.c.Start - b.c.Start) : [];
+  const v = PL.view, l = isProj && v ? [...PL.takeAt.values()].filter(c => !ED.clips.some((k, i) => !v.Tracks[i].Take && k.some(x => x.Src === c.Src))).map(c => ({ i: -1, c })) : v ? v.Tracks.flatMap((t, i) => t.Take ? ED.orig[i].map(c => ({ i, c })) : []).sort((a, b) => a.c.Start - b.c.Start) : [];
   const r = await App().Info(3); files = r.Files || {};
   const used = x => ED.clips.some((k, i) => !v.Tracks[i].Take && k.some(c => c.Src === x.c.Src));
-  out.innerHTML = (l.length ? `<div class="dhelp">Drag a take onto a track, or select a track and use Put back to bring it in at ${isFL ? 'the cursor: an FL Studio project does not say where it was recorded' : 'the place it was recorded'}.</div><table class="dt"><tr><th></th><th>Take</th>${isFL ? '' : '<th>Recorded at</th>'}<th>Length</th><th></th></tr>${l.map((x, n) => `<tr data-n="${n}" class="drg"><td><button class="btn">Put back</button></td><td>${esc(x.c.Name)}</td>${isFL ? '' : `<td class="num">bar ${fmtB(x.c.Start)}</td>`}<td class="num">${fmtT(x.c.Len)}</td><td class="w">${used(x) ? 'now used in the edit' : ''}</td></tr>`).join('')}</table>` : `<div class="dhelp">${v ? 'No unused take can be placed in the timeline.' : 'The takes can be dragged once the session is loaded.'}</div>`)
+  out.innerHTML = (l.length ? `<div class="dhelp">Drag a take onto a track, or select a track and use Put back to bring it in at ${isFL ? 'the cursor: an FL Studio project does not say where it was recorded' : 'the place it was recorded'}.</div><table class="dt"><tr><th></th><th>Take</th><th></th>${isFL ? '' : '<th>Recorded at</th>'}<th>Length</th><th></th></tr>${l.map((x, n) => `<tr data-n="${n}" class="drg"><td><button class="btn">Put back</button></td><td>${esc(x.c.Name)}</td><td class="w">${x.i >= 0 && v.Tracks[x.i].Old ? 'old take, ' + esc(v.Tracks[x.i].Of) : 'unused'}</td>${isFL ? '' : `<td class="num">bar ${fmtB(x.c.Start)}</td>`}<td class="num">${fmtT(x.c.Len)}</td><td class="w">${used(x) ? 'now used in the edit' : ''}</td></tr>`).join('')}</table>` : `<div class="dhelp">${v ? 'No unused take can be placed in the timeline.' : 'The takes can be dragged once the session is loaded.'}</div>`)
     + `<div class="dhelp" style="margin-top:14px">Everything that was recorded and is not heard, old playlists included. Double-click a file to open it in your player.</div>` + (r.Error ? esc(r.Error) : r.Text.split('\n').map((t, i) => files[i] !== undefined ? `<div class="f" data-line="${i}">${esc(t) || ' '}</div>` : `<div>${esc(t) || ' '}</div>`).join(''));
   out.querySelectorAll('.drg').forEach(t => {
     const x = l[+t.dataset.n], put = (i, at) => { const c = { ...x.c, id: ++edId, Start: at, Muted: false }, next = [...ED.clips]; next[i] = placeClips(next[i], [c]); edCommit(next, 'Bring back a take'); showClips([{ i, c }]); };
     t.querySelector('button').onclick = e => { e.stopPropagation(); const i = ED.sel.rows[0]; if (i === undefined || v.Tracks[i].Take) { plSay('Click on the track that should get the take first'); return; } put(i, isFL ? ED.sel.a : x.c.Start); plSay(`${x.c.Name} is back on ${v.Tracks[i].Name}`); };
-    t.onclick = () => { const c = ED.clips[x.i].filter(c => c.Src === x.c.Src && c.Start === x.c.Start); if (c.length) showClips(c.map(c => ({ i: x.i, c }))); };
+    t.onclick = () => { if (x.i < 0) return; const c = ED.clips[x.i].filter(c => c.Src === x.c.Src && c.Start === x.c.Start); if (c.length) showClips(c.map(c => ({ i: x.i, c }))); };
     t.onmousedown = e => { if (e.button || e.target.closest('button')) return; e.preventDefault(); let at = null; const y0 = e.clientY, x0 = e.clientX;
       dragWith(m => { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 5) return; const b = $('#plView').getBoundingClientRect(), over = m.clientX > b.left && m.clientX < b.right && m.clientY > b.top && m.clientY < b.bottom; at = null; ED.drag = {}; document.body.style.cursor = 'grabbing';
         if (over) { const h = plHit(m); at = { i: h.i, p: snap(h.p, m) }; ED.drag = { show: [{ i: h.i, c: { ...x.c, id: 0, Start: at.p } }] }; $('#plCur').textContent = fmtB(at.p); } PL.dirty = true; }, () => { document.body.style.cursor = ''; ED.drag = null; PL.dirty = true; if (at) put(at.i, at.p); }); };
@@ -687,17 +705,21 @@ function idle() { busy = false; document.body.classList.remove('busy'); const b 
 // a file dropped on the window
 let dragTimer;
 window.addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); clearTimeout(dragTimer); dragTimer = setTimeout(() => document.body.classList.remove('drag'), 200); });
-window.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); });
+let dropT = 0;
+window.addEventListener('drop', e => { // Windows gives the paths of the files only when asked, and wants whole numbers
+  e.preventDefault(); document.body.classList.remove('drag'); const l = [...(e.dataTransfer ? e.dataTransfer.files : [])], w = window.runtime; if (!l.length || !w || !w.CanResolveFilePaths || !w.CanResolveFilePaths()) return;
+  clearTimeout(dropT); dropT = setTimeout(() => plSay('Windows did not say where this file is. Use the File menu, or Track, Add a sound'), 2500); w.ResolveFilePaths(Math.round(e.clientX), Math.round(e.clientY), l);
+});
 
 async function init() {
   if (!window.go || !window.runtime) { setTimeout(init, 50); return; }
-  $('#ver').textContent = 'v' + await App().Version(); cfg = await App().Settings(); renderCfg(); setTheme(cfg.Theme === 'light' ? 'light' : 'dark', false);
+  $('#ver').textContent = 'v' + await App().Version(); cfg = await App().Settings(); renderCfg(); setTheme(cfg.Theme, false);
   mixMode = store('mixMode') || 'visual'; setDock(+store('dockH') || Math.min(340, innerHeight * .4)); const d = store('dock'); if (d) { page = +d; $('#dock').classList.add('on'); }
   home('open');
   const on = window.runtime.EventsOn; on('progress', progress);
   on('player-progress', f => { const b = $('#hfill'); if (b) b.style.width = f * 100 + '%'; else if (PL.saving) plSay('Saving... ' + Math.round(f * 100) + ' %'); });
   on('done', text => { idle(); lastDone = text || ''; if (text) { show('#result', text); sheet(true); } runAfter(); });
-  on('dropped', async p => { plSay('Reading...'); await openPath(p); });
+  on('dropped', async (p, x, y) => { clearTimeout(dropT); dropLine(-1); if (REC.on) return; if (/\.(wav|mp3|m4a|aac|flac|ogg|aiff?)$/i.test(p)) { dropSound(p, x, y); return; } plSay('Reading...'); await openPath(p); });
   window.runtime.EventsEmit('ready');
 }
 init();
@@ -753,18 +775,19 @@ function soundParts(peaks, step, from, len, thr, minGap, pad) { // parts louder 
 // ---- end of pure functions
 // ---- Player ------------------------------------------------------------------------------
 const PL = { view: null, key: '', ctx: null, playing: false, pos: 0, next: 0, cue: 0, segs: [], sources: [], fetching: false, gen: 0, len: 0,
-  pps: 20, fit: true, rowH: 64, peaks: [], state: [], rows: [], showTakes: false, dirty: true, loading: 0, loop: false, click: false, follow: true, mv: [], mm: [0, 0], bus: [], cols: true, saving: false };
+  pps: 20, fit: true, rowH: 64, peaks: [], state: [], rows: [], hear: null, dirty: true, loading: 0, loop: false, click: false, follow: true, mv: [], mm: [0, 0], bus: [], cols: true, saving: false };
 const ED = { clips: [], orig: [], sel: { a: 0, b: 0, rows: [] }, pick: new Set(), undo: [], redo: [], board: null, tool: 'smart', mode: 'slip', grid: '1', nudge: 'g', drag: null, hover: null };
 const PLNOTE = 'Your audio files are never changed. Right-click for the edits, with their keys.';
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-PL.showTakes = false; PL.rowH = +store('plRowH') || 64; PL.follow = store('plFollow') !== '0'; PL.cols = store('plCols') !== '0';
+PL.rowH = +store('plRowH') || 64; PL.follow = store('plFollow') !== '0'; PL.cols = store('plCols') !== '0';
 ED.mode = store('plMode') || 'slip'; ED.grid = store('plGrid') || '1'; ED.nudge = store('plNudge') || 'g'; ED.tool = store('plTool') || 'smart';
+const SKIN = { id: '', pal: null };
 const PAL = {
   dark: { bg: '#1d1f23', alt: '#202227', sel: '#282b32', line: '#101113', grid: '#2b2e34', grid2: '#383c44', text: '#c9cdd5', dim: '#8d939e', ruler: '#2a2d33', mark: '#ff9a4d', name: '#f4f5f7', range: 'rgba(120,170,255,.22)', pick: '#ffffff',
     fill: ['#1d1f23', .5], wave: ['#ffffff', .5], edge: ['#ffffff', .15] },
   light: { bg: '#b9bcc1', alt: '#bfc2c7', sel: '#cfd2d7', line: '#8b9098', grid: '#abaeb4', grid2: '#94989f', text: '#23272d', dim: '#4d535c', ruler: '#dcdee1', mark: '#b34700', name: '#14161a', range: 'rgba(20,50,120,.24)', pick: '#000000',
     fill: ['#ffffff', .55], wave: ['#000000', .5], edge: ['#000000', .45] } };
-const pal = () => PAL[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
+const pal = () => SKIN.pal || PAL[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
 const mixMemo = {};
 function mixc(c, [to, k]) { // c moved towards "to" by k
   const key = c + to + k; if (mixMemo[key]) return mixMemo[key];
@@ -779,6 +802,7 @@ function fmtB(p) { const t = Math.round(p / beatLen() * 960), b = Math.floor(t /
 function fmtLen(p) { const t = Math.round(p / beatLen() * 960), b = Math.floor(t / 960); return `${Math.floor(b / 4)}|${b % 4}|${String(t % 960).padStart(3, '0')}`; }
 
 async function plOpen() {
+  const reread = PL.again; PL.again = false;
   if (PL.view && PL.key === plKey()) { home(''); plResize(); return; }
   plStopAudio(); edSaveNow();
   const load = ++PL.loading, key = plKey();
@@ -787,50 +811,59 @@ async function plOpen() {
   const r = await App().PlayerOpen();
   if (load !== PL.loading) return; // another session was chosen meanwhile
   if (r.Error) { plSay('The session is read, but it cannot be played'); home('error', r.Error + '\nYou can still convert it, or see its mixer and plug-ins in the View menu.'); return; }
-  const v = r.View; PL.key = key; PL.pos = 0; PL.fit = true;
-  const bytes = b => Uint8Array.from(atob(b || ''), c => c.charCodeAt(0));
-  PL.peaks = (v.Sources || []).map(s => (s.Peaks || []).map(b => {
-    const fine = bytes(b), coarse = new Uint8Array(Math.ceil(fine.length / 8));
-    for (let i = 0; i < fine.length; i++) if (fine[i] > coarse[i >> 3]) coarse[i >> 3] = fine[i];
-    return { fine, coarse };
-  }));
+  const v = r.View; v.Sources = v.Sources || []; PL.key = key; PL.pos = 0; PL.fit = true;
+  PL.takeAt = new Map(); if (isProj) for (const k of [true, false]) v.Tracks.forEach(t => !!t.Take === k && (t.Clips || []).forEach(c => { if (!PL.takeAt.has(c.Src)) PL.takeAt.set(c.Src, k ? c : wholeTake(c, v.Sources[c.Src].Frames)); }));
+  PL.peaks = (v.Sources || []).map(peaksOf);
   for (const s of v.Sources || []) s.Peaks = null;
-  PL.view = v;
+  PL.view = v; PL.hear = null; REC.row = isProj ? v.Tracks.findIndex(t => !t.Take && t.Name === REC.name) : -1; if (isProj && REC.row < 0) { REC.row = v.Tracks.findIndex(t => !t.Take && !t.Stereo && !(t.Clips || []).length); REC.name = REC.row >= 0 ? v.Tracks[REC.row].Name : ''; }
   PL.state = v.Tracks.map(t => ({ mute: t.Muted, solo: false, vol: 0, pan: t.Pan }));
   PL.bus = (v.BusMuted || []).map(m => ({ vol: 0, mute: m }));
   ED.orig = ED.clips = v.Tracks.map(t => (t.Clips || []).map(c => ({ ...c, id: ++edId })).sort(byStart));
   ED.undo = []; ED.redo = []; ED.pick = new Set(); ED.sel = { a: 0, b: 0, rows: [] };
   $('#plTempo').textContent = v.BPM > 0 ? `Tempo ${+v.BPM.toFixed(2)}   4/4` : '';
   $('#plView').scrollTo(0, 0);
-  const back = edRestore(await App().PlayerEdits());
-  plSay((v.Note ? v.Note + ' ' : '') + (back ? 'Your edits are back. To drop them: Edit, Back to the session as it was.' : PLNOTE));
+  // a session opens as it was saved. The edits made here last time are only kept aside, but for a session read again after a render
+  const kept = isProj ? '' : await App().PlayerEdits() || '', again = reread && edRestore(kept); ED.kept = again ? '' : kept;
+  plSay((v.Note ? v.Note + ' ' : '') + (ED.kept ? 'Opened as the session is saved. The edits you made here last time: Edit, Bring back my last edits' : PLNOTE));
   { const any = (v.Sources || []).some(s => s.Notes); $('#pgNotes').style.display = any ? '' : 'none'; RL.at = null; if (!any && page === 5) page = 1; }
   plLength(); cvNote(); home(''); plRows(); edInfo(); if (dockOn()) loadPage(page);
 }
-function plLength() { PL.len = Math.max(PL.view.Length, ...ED.clips.map(l => l.reduce((m, c) => Math.max(m, endOf(c) + SR()), 0))); }
+function peaksOf(s) {
+  return (s.Peaks || []).map(b => {
+    const fine = Uint8Array.from(atob(b || ''), c => c.charCodeAt(0)), coarse = new Uint8Array(Math.ceil(fine.length / 8));
+    for (let i = 0; i < fine.length; i++) if (fine[i] > coarse[i >> 3]) coarse[i >> 3] = fine[i];
+    return { fine, coarse };
+  });
+}
+function plLength() { PL.len = Math.max(PL.view.Length, isProj ? SR() * 60 : 0, ...ED.clips.map((l, i) => PL.view.Tracks[i].Old && !(PL.hear && PL.hear.mode === 'old') ? 0 : l.reduce((m, c) => Math.max(m, endOf(c) + SR()), 0))); }
 
 // ---- edits kept between sessions
 let saveT;
 function edSave() { clearTimeout(saveT); saveT = setTimeout(edSaveNow, 500); }
 const edSame = () => !PL.view || ED.clips.every((l, i) => l === ED.orig[i]) && PL.state.every((s, i) => !s.vol && !s.solo && s.pan === PL.view.Tracks[i].Pan && s.mute === PL.view.Tracks[i].Muted) && PL.bus.every((b, i) => !b.vol && b.mute === PL.view.BusMuted[i]);
-const edEdited = () => !!PL.view && PL.key === plKey() && !edSame();
+const edEdited = () => !!PL.view && PL.key === plKey() && (isProj || !edSame());
 function edSaveNow() {
   clearTimeout(saveT); if (!saveT || !PL.view) return; saveT = 0;
+  if (isProj) { App().ProjectSave().then(m => { if (m) plSay(m); }); return; }
   const v = PL.view, same = edSame();
-  App().PlayerSaveEdits(same ? '' : JSON.stringify({ v: 1, keys: v.Sources.map(s => s.Key), tracks: v.Tracks.map(t => t.Name), clips: ED.clips.map((l, i) => l === ED.orig[i] ? null : l), state: PL.state.map(s => ({ vol: s.vol, pan: s.pan, mute: s.mute })), bus: PL.bus }));
+  App().PlayerSaveEdits(same ? ED.kept || '' : JSON.stringify({ v: 1, keys: v.Sources.map(s => s.Key), tracks: v.Tracks.map(t => t.Name), clips: ED.clips.map((l, i) => l === ED.orig[i] ? null : l), state: PL.state.map(s => ({ vol: s.vol, pan: s.pan, mute: s.mute })), bus: PL.bus }));
 }
 function edRestore(text) {
   if (!text) return false;
   try {
-    const d = JSON.parse(text), v = PL.view; if (d.v !== 1 || d.tracks.join('\n') !== v.Tracks.map(t => t.Name).join('\n')) return false;
+    const d = JSON.parse(text), v = PL.view; if (d.v !== 1 || d.tracks.some((n, i) => !v.Tracks[i] || v.Tracks[i].Name !== n) || v.Tracks.some((t, i) => i >= d.tracks.length && !t.Old)) return false; // saved before the old takes had lanes: those come last
     const map = d.keys.map(k => v.Sources.findIndex(s => s.Key === k));
     if (d.clips.some(l => l && l.some(c => !(map[c.Src] >= 0)))) return false;
-    ED.clips = d.clips.map((l, i) => l ? l.map(c => ({ ...c, id: ++edId, Src: map[c.Src] })) : ED.orig[i]);
+    ED.clips = ED.orig.map((o, i) => d.clips[i] ? d.clips[i].map(c => ({ ...c, id: ++edId, Src: map[c.Src] })) : o);
     d.state.forEach((s, i) => { Object.assign(PL.state[i], s); plSend(i, true); });
     if (d.bus && d.bus.length === PL.bus.length) { PL.bus = d.bus; PL.bus.forEach((b, i) => { if (b.vol || b.mute !== v.BusMuted[i]) busSend(i, true); }); }
     ED.clips.forEach((l, i) => { if (l !== ED.orig[i]) edPush(i, l); });
     return true;
   } catch (e) { return false; }
+}
+function edBringBack() {
+  const s = edSnap('Bring back my last edits'); if (!edRestore(ED.kept)) { plSay('The last edits do not fit this session any more'); return; }
+  ED.kept = ''; ED.pick = new Set(); edKeep(s); plLength(); plRows(); strips.forEach((q, m) => stripSync(m)); plResize(); plAgain(); plSay('Your last edits are back');
 }
 function edPush(i, l) { return App().PlayerClips(i, l.map(({ id, ...c }) => { for (const k of ['Start', 'Len', 'Off', 'In', 'Out']) c[k] = Math.round(c[k]); return c; })); }
 
@@ -855,7 +888,7 @@ function edUndo(from, to, word) {
   s.st.forEach((x, i) => { const st = PL.state[i]; if (st.vol !== x.vol || st.pan !== x.pan) { Object.assign(st, x); plSend(i); } });
   s.bus.forEach((x, m) => { if (PL.bus[m] && PL.bus[m].vol !== x) { PL.bus[m].vol = x; busSend(m); } });
   ED.pick = new Set([...ED.pick].filter(id => s.clips.some(l => l.some(c => c.id === id))));
-  edApply(s.clips); plRows(); strips.forEach((q, m) => stripSync(m)); plSay(word + ': ' + s.what);
+  edApply(s.clips); if (PL.hear && isProj) hearLanes(); plRows(); strips.forEach((q, m) => stripSync(m)); plSay(word + ': ' + s.what);
 }
 
 // ---- selection
@@ -1017,31 +1050,30 @@ function plVol(t, st) { return t.DB <= -144 ? -144 : t.DB + st.vol; }
 const panText = p => Math.abs(p) < .5 ? '0' : (p < 0 ? 'L' : 'R') + Math.round(Math.abs(p));
 function plRows() {
   const v = PL.view;
-  $$('#plH [data-h]').forEach(b => b.classList.toggle('on', +b.dataset.h === PL.rowH)); $('#plTakes').classList.toggle('on', PL.showTakes);
+  $$('#plH [data-h]').forEach(b => b.classList.toggle('on', +b.dataset.h === PL.rowH));
   if (!v) return;
-  PL.rows = v.Tracks.map((t, i) => i).filter(i => PL.showTakes || !v.Tracks[i].Take);
-  $('#plTakes').style.display = v.Tracks.some(t => t.Take) ? '' : 'none';
+  PL.rows = hearRows(v);
   const fits = Math.max(1, Math.floor((PL.rowH - 7) / 13)), q = s => esc(s).replace(/"/g, '&quot;');
   $('#plHl').innerHTML = PL.rows.map(i => {
-    const t = v.Tracks[i], st = PL.state[i], ins = t.Inserts || [], small = PL.rowH < 50;
+    const t = v.Tracks[i], st = PL.state[i], mo = muteOf(i), ins = t.Inserts || [], small = PL.rowH < 50;
     const shown = ins.length > fits ? ins.slice(0, fits - 1) : ins;
     const list = shown.map((p, k) => `<div data-k="${k}" class="${p.Off ? 'x' : ''}">${esc(p.Name)}</div>`).join('') + (ins.length > shown.length ? `<div class="more">${shown.length ? '+' : ''}${ins.length - shown.length} ${shown.length ? 'more' : 'inserts'}</div>` : '');
     const all = ins.map((p, k) => (k + 1) + '. ' + p.Name + (p.Off ? ' (off)' : '')).join('\n'), fixed = t.Stereo || t.PanAuto;
-    return `<div class="dhead${small ? ' r0' : ''}${st.mute ? ' off' : ''}${t.Take ? ' take' : ''}${ED.sel.rows.includes(i) ? ' sel' : ''}" data-i="${i}" style="height:${PL.rowH}px"><i style="background:${t.Color}"></i>
-      <div class="nm"><b title="${q(t.Name)}">${esc(small && t.Name.length > 12 ? t.Name.slice(0, 2) + '…' + t.Name.slice(-7) : t.Name)}</b><div class="ms"><button class="m${st.mute ? ' on' : ''}" title="Mute">M</button><button class="s${st.solo ? ' on' : ''}" title="Solo">S</button></div>${PL.rowH > 90 ? `<small>${esc(t.Kind)}${t.Stereo ? ', stereo' : ''}</small>` : ''}</div><div class="mt"><u></u></div>
+    return `<div class="dhead${small ? ' r0' : ''}${mo.mute ? ' off' : ''}${t.Take ? ' take' : ''}${ED.sel.rows.includes(i) ? ' sel' : ''}" data-i="${i}" style="height:${PL.rowH}px"><i style="background:${t.Color}"></i>
+      <div class="nm"><b title="${q(t.Name)}">${esc(small && t.Name.length > 12 ? t.Name.slice(0, 2) + '…' + t.Name.slice(-7) : t.Name)}</b><div class="ms"><button class="m${mo.mute ? ' on' : ''}" title="Mute">M</button><button class="s${mo.solo ? ' on' : ''}" title="Solo">S</button>${t.Take ? '' : `<button class="r${REC.row === i ? ' on' : ''}" title="Record on this track">R</button>`}</div>${PL.rowH > 90 ? `<small>${esc(t.Kind)}${t.Stereo ? ', stereo' : ''}</small>` : ''}</div><div class="mt"><u></u></div>
       <div class="ins">${list}</div>
       <div class="io">${t.Take ? '' : `<div class="o" title="Output">${esc(t.Output || 'no output')}</div>`}<div class="kn vol${st.vol ? ' chg' : ''}" title="Drag up or down, double-click to put it back${t.Auto ? '. Automated in the session' : ''}"><span>vol</span><b>${dbText(plVol(t, st))}${t.Auto ? ' a' : ''}</b></div><div class="${fixed ? '' : 'kn '}pan${st.pan !== t.Pan ? ' chg' : ''}" title="${fixed ? (t.PanAuto ? 'Automated in the session' : 'Stereo: left and right') : 'Drag up or down, double-click to put it back'}"><span>pan</span><b>${t.PanAuto ? 'auto' : t.Stereo ? 'L R' : panText(st.pan)}</b></div></div></div>`;
-  }).join('');
+  }).join('') + (isProj ? '<button class="dadd" title="Add an empty track">+ Add a track</button>' : '');
   PL.mt = new Map($$('.dhead').map(h => [+h.dataset.i, h.querySelector('.mt u')]));
   plResize();
 }
 function plSend(i, quiet) { const st = PL.state[i], p = App().PlayerSet(i, st.mute, st.solo, st.vol, st.pan); if (!quiet) p.then(plAgain); PL.dirty = true; }
 $('#plHeads').addEventListener('click', e => {
-  const h = e.target.closest('.dhead'), b = e.target.closest('button'); if (!h) return;
+  if (e.target.closest('.dadd')) { recTrack('add'); return; } if (e.target.closest('.rnm')) return; const h = e.target.closest('.dhead'), b = e.target.closest('button'); if (!h) return;
   const i = +h.dataset.i, st = PL.state[i];
   if (!b) { if (e.target.closest('.kn')) return; const ins = e.target.closest('.ins div'); if (ins) { plugPop(PL.view.Tracks[i].Mix, ins.dataset.k === undefined ? -1 : +ins.dataset.k, e.clientX, e.clientY + 8); return; } const r = e.shiftKey || e.ctrlKey ? [...new Set([...ED.sel.rows, i])] : [i]; edSelect(ED.sel.a, ED.sel.b, r); return; }
-  if (b.classList.contains('m')) st.mute = !st.mute; else st.solo = !st.solo;
-  trackSync(i); plSend(i); edSave();
+  if (b.classList.contains('r')) { recArm(REC.row === i ? -1 : i); return; }
+  muteTap(i, b.classList.contains('m'));
 });
 function plPan(i, x) { const p = PL.view.Tracks[i].Pan; return Math.abs(x - p) < .5 ? p : Math.round(Math.max(-100, Math.min(100, x))); }
 function plKnob(el, i, x) {
@@ -1055,7 +1087,7 @@ $('#plHeads').addEventListener('mousedown', e => {
   dragWith(m => { plKnob(el, i, from + (y - m.clientY) * (vol ? .2 : 1) * (m.shiftKey ? .25 : 1)); const n = performance.now(); if (n - last > 200) { last = n; plSend(i); } },
     () => { if ((vol ? PL.state[i].vol : PL.state[i].pan) !== from) { edKeep(s0); plSend(i); } });
 });
-$('#plHeads').addEventListener('dblclick', e => { const el = e.target.closest('.kn'); if (!el) return; const i = +el.closest('.dhead').dataset.i; const s0 = edSnap('Volume or pan'); plKnob(el, i, el.classList.contains('vol') ? 0 : PL.view.Tracks[i].Pan); edKeep(s0); plSend(i); });
+$('#plHeads').addEventListener('dblclick', e => { const el = e.target.closest('.kn'); if (!el) { const h = e.target.closest('.dhead'); if (isProj && h && e.target.closest('.nm b')) recRename(+h.dataset.i); return; } const i = +el.closest('.dhead').dataset.i; const s0 = edSnap('Volume or pan'); plKnob(el, i, el.classList.contains('vol') ? 0 : PL.view.Tracks[i].Pan); edKeep(s0); plSend(i); });
 function dragWith(move, up) {
   const end = e => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', end); up(e); };
   window.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
@@ -1068,7 +1100,7 @@ function plResize() { // called when anything changes size; "Fit" stays fitted
   $('#plDaw').classList.toggle('nocols', !PL.cols || $('#plDaw').clientWidth < 700);
   const sp = $('#plSpace');
   if (PL.view) {
-    sp.style.height = PL.rows.length * PL.rowH + 'px';
+    sp.style.height = PL.rows.length * PL.rowH + (isProj ? 44 : 0) + 'px';
     if (PL.fit) { sp.style.width = '0px'; PL.pps = plFitPps(); $('#plZoom').value = 0; } else sp.style.width = Math.ceil(lenS() * PL.pps) + 'px';
   } else sp.style.width = sp.style.height = '0px';
   PL.dirty = true;
@@ -1115,11 +1147,13 @@ function plDraw() {
   ms.forEach((m, n) => { const x = X(m.At), e = n + 1 < ms.length ? X(ms[n + 1].At) : W + 20; if (x > W || e < 0) return; r.save(); r.beginPath(); r.rect(x, 54, Math.max(8, e - x - 3), 18); r.clip(); r.fillStyle = c.mark; r.fillRect(x, 56, 3, 14); r.fillText(m.Name, Math.max(x, 0) + 7, 63); r.restore(); });
   const d = ED.drag, hidden = d && d.hide;
   for (let row = first; row < last; row++) {
-    const i = PL.rows[row], t = v.Tracks[i], st = PL.state[i], y = top(row), off = st.mute || (solo && !st.solo);
+    const i = PL.rows[row], t = v.Tracks[i], st = PL.state[i], y = top(row), off = PL.hear ? !PL.hear.on[i] : st.mute || (solo && !st.solo);
     for (const q of ED.clips[i]) if (endOf(q) > p0 && q.Start < p1 && !(hidden && hidden.has(q.id))) plClip(g, q, t, y, X, k, W, x0, c, off, ED.pick.has(q.id));
     if (d && d.show) for (const s of d.show) if (s.i === i) plClip(g, s.c, t, y, X, k, W, x0, c, false, true);
     g.fillStyle = c.line; g.fillRect(0, y + PL.rowH - 1, W, 1);
   }
+  if (REC.on) recDraw(g, X, k, W, top);
+  if (REC.dropAt >= 0) { const x = X(REC.dropAt); g.fillStyle = '#ff7a1f'; g.fillRect(x - 1, 0, 3, H); const r = PL.rows.indexOf(REC.dropRow); if (r >= 0) { g.globalAlpha = .3; g.fillRect(x, top(r), W, PL.rowH - 1); g.globalAlpha = 1; } }
   if (sel.b > sel.a) {
     const a = X(sel.a), w = X(sel.b) - a; g.fillStyle = c.range; if (!ED.pick.size) for (const i of sel.rows) { const row = PL.rows.indexOf(i); if (row >= first && row < last) g.fillRect(a, top(row), w, PL.rowH - 1); }
     r.fillStyle = c.range; r.fillRect(a, 0, w, 17); r.fillStyle = PL.loop ? '#35b455' : c.pick; r.fillRect(a, 15, w, PL.loop ? 3 : 2);
@@ -1177,7 +1211,7 @@ function plNotes(g, q, src, y, h, a, k, va, vb, color) { // the notes that start
 function envAt(e, p) { let lo = 0, hi = e.length; while (lo < hi) { const m = (lo + hi) >> 1; if (e[m].At > p) hi = m; else lo = m + 1; } if (!lo) return e[0].DB; if (lo === e.length) return e[lo - 1].DB; const a = e[lo - 1], b = e[lo]; return a.DB + (b.DB - a.DB) * (p - a.At) / (b.At - a.At || 1); }
 function plUniverse(c) {
   const box = $('.duni'), W = box.clientWidth, H = 29, g = plCanvas($('#plUni'), W, H); g.clearRect(0, 0, W, H); if (!PL.view) return;
-  const k = W / PL.len, n = PL.rows.length, h = Math.max(1, H / n); PL.rows.forEach((i, r) => { g.fillStyle = colorOf(PL.view.Tracks[i]); g.globalAlpha = PL.state[i].mute ? .35 : .95; for (const q of ED.clips[i]) g.fillRect(q.Start * k, r * H / n, Math.max(1, q.Len * k), Math.max(1, h - .6)); });
+  const k = W / PL.len, n = PL.rows.length, h = Math.max(1, H / n); PL.rows.forEach((i, r) => { g.fillStyle = colorOf(PL.view.Tracks[i]); g.globalAlpha = muteOf(i).mute ? .35 : .95; for (const q of ED.clips[i]) g.fillRect(q.Start * k, r * H / n, Math.max(1, q.Len * k), Math.max(1, h - .6)); });
   g.globalAlpha = 1; const vw = $('#plView'), T = lenS() * PL.pps, S = n * PL.rowH; g.strokeStyle = c.pick; g.lineWidth = 1.5; g.strokeRect(vw.scrollLeft / T * W + 1, Math.min(1, vw.scrollTop / S) * H + 1, Math.min(1, vw.clientWidth / T) * W - 2, Math.min(1, vw.clientHeight / S) * H - 2);
 }
 $('#plUni').addEventListener('mousedown', e => { if (!PL.view) return; const box = $('#plUni').getBoundingClientRect(), vw = $('#plView'), go = m => { vw.scrollLeft = (m.clientX - box.left) / box.width * lenS() * PL.pps - vw.clientWidth / 2; vw.scrollTop = (m.clientY - box.top) / box.height * PL.rows.length * PL.rowH - vw.clientHeight / 2; }; go(e); dragWith(go, () => {}); });
@@ -1209,10 +1243,10 @@ async function plFeed(gen) {
   const R8 = SR(), chunk = Math.round(R8 * .2);
   try {
     while (gen === PL.gen && PL.next < PL.ctx.currentTime + 1) {
-      const { a, b } = ED.sel, loop = looping();
+      const { a, b } = ED.sel, loop = looping() && !REC.on;
       if (loop && PL.cue >= b) PL.cue = a;
-      if (PL.cue >= PL.len) { if (PL.ctx.currentTime >= PL.next) { plStopAudio(); PL.pos = 0; } break; }
-      const at = PL.cue, n = loop && at < b ? Math.min(chunk, b - at) : chunk, c = await App().PlayerChunk(at, n);
+      if (PL.cue >= PL.len && !REC.on) { if (PL.ctx.currentTime >= PL.next) { plStopAudio(); PL.pos = 0; } break; }
+      const at = PL.cue, n = at < 0 ? Math.min(chunk, -at) : loop && at < b ? Math.min(chunk, b - at) : chunk, c = at < 0 ? { Data: btoa('\0'.repeat(4 * n)), Levels: '' } : await App().PlayerChunk(at, n);
       if (gen !== PL.gen || !c.Data) break;
       const bin = atob(c.Data), buf = PL.ctx.createBuffer(2, n, R8), L = buf.getChannelData(0), R = buf.getChannelData(1), m = new Float32Array(8);
       for (let i = 0; i < n; i++) {
@@ -1220,24 +1254,25 @@ async function plFeed(gen) {
         if (l > 32767) l -= 65536; if (r > 32767) r -= 65536; L[i] = l / 32768; R[i] = r / 32768;
         const q = Math.min(3, Math.floor(i * 4 / n)); m[q] = Math.max(m[q], Math.abs(L[i])); m[4 + q] = Math.max(m[4 + q], Math.abs(R[i]));
       }
-      if (PL.click) { const bl = beatLen(), len = R8 * .03; for (let k = Math.max(0, Math.floor((at - len) / bl)); k * bl < at + n; k++) for (let j = Math.max(0, Math.ceil(k * bl - at)); j < Math.min(n, k * bl - at + len); j++) { const u = (at + j - k * bl) / R8, x = Math.sin(2 * Math.PI * (k % 4 ? 1000 : 1500) * u) * Math.exp(-u * 120) * .5; L[j] += x; R[j] += x; } }
+      if (PL.click || REC.on && at < REC.S) { const bl = beatLen(), len = R8 * .03; for (let k = Math.max(REC.on ? -1e6 : 0, Math.floor((at - len) / bl)); (REC.on && !PL.click ? k * bl < REC.S - 1 : true) && k * bl < at + n; k++) for (let j = Math.max(0, Math.ceil(k * bl - at)); j < Math.min(n, k * bl - at + len); j++) { const u = (at + j - k * bl) / R8, x = Math.sin(2 * Math.PI * (k % 4 ? 1000 : 1500) * u) * Math.exp(-u * 120) * .5; L[j] += x; R[j] += x; } }
       const src = PL.ctx.createBufferSource(); src.buffer = buf; src.connect(PL.ctx.destination);
-      if (PL.next < PL.ctx.currentTime + .01) PL.next = PL.ctx.currentTime + .15; // late: a short silence, rather than pieces on top of each other
-      src.start(PL.next);
+      if (PL.next < PL.ctx.currentTime + .01) { PL.next = PL.ctx.currentTime + .15; if (REC.on && REC.tS !== null) REC.late = true; } // late: a short silence, rather than pieces on top of each other
+      src.start(PL.next); if (REC.on && REC.tS === null && REC.S >= at && REC.S < at + n) REC.tS = PL.next + (REC.S - at) / R8;
       PL.sources.push(src); src.onended = () => { PL.sources = PL.sources.filter(x => x !== src); };
       PL.segs.push({ t: PL.next, at, n, lv: atob(c.Levels || ''), m }); PL.next += n / R8; PL.cue = at + n;
     }
   } finally { PL.fetching = false; }
 }
+function plCtx() { if (!PL.ctx) { try { PL.ctx = new AudioContext({ sampleRate: SR(), latencyHint: 'playback' }); } catch (e) { PL.ctx = new AudioContext({ latencyHint: 'playback' }); } } return PL.ctx; }
 function plPlay() {
   if (!PL.view) return;
-  if (!PL.ctx) { try { PL.ctx = new AudioContext({ sampleRate: SR(), latencyHint: 'playback' }); } catch (e) { PL.ctx = new AudioContext({ latencyHint: 'playback' }); } }
+  plCtx();
   PL.ctx.resume(); plStopAudio();
-  if (looping() && (PL.pos < ED.sel.a || PL.pos >= ED.sel.b)) PL.pos = ED.sel.a;
+  if (!REC.on && looping() && (PL.pos < ED.sel.a || PL.pos >= ED.sel.b)) PL.pos = ED.sel.a;
   PL.playing = true; PL.next = PL.ctx.currentTime + .08; PL.cue = Math.round(PL.pos);
   $('#plPlay').classList.add('on'); $('#plIcon').innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; plFeed(PL.gen);
 }
-function plToggle() { PL.playing ? plStopAudio() : plPlay(); }
+function plToggle() { if (REC.on) { recStop(); return; } PL.playing ? plStopAudio() : plPlay(); }
 function plSeek(p) { const was = PL.playing; plStopAudio(); PL.pos = Math.round(Math.max(0, Math.min(p, PL.len))); if (was) plPlay(); }
 setInterval(() => { if (PL.playing && PL.ctx) plFeed(PL.gen); }, 50);
 function plMeters() {
@@ -1250,9 +1285,9 @@ function plMeters() {
   {
     const vw = $('#plView'), ph = $('#plPh');
     if (PL.view) {
-      const p = plNow(), b = fmtB(p); if (b !== ibar) { ibar = b; $('#plBar').textContent = b; $('#plClock').textContent = fmtT(p); }
+      const p = plNow(), b = fmtB(Math.max(0, p)); if (REC.on) recTick(p); if (b !== ibar) { ibar = b; $('#plBar').textContent = b; $('#plClock').textContent = fmtT(Math.max(0, p)); }
       if (PL.playing && PL.follow && !ED.drag) { const x = p / SR() * PL.pps - vw.scrollLeft; if (x > vw.clientWidth - 30 || x < 0) vw.scrollLeft = p / SR() * PL.pps - 60; }
-      if (PL.dirty) { const th = document.documentElement.dataset.theme; plDraw(); if (RL.th !== th) { RL.th = th; if (dockOn() && page === 5) rollDraw(); } } plMeters(); if (page === 5) rollHead(p);
+      if (PL.dirty) { const th = SKIN.id; plDraw(); if (RL.th !== th) { RL.th = th; if (dockOn() && page === 5) rollDraw(); } } plMeters(); if (page === 5) rollHead(p);
       const x = p / SR() * PL.pps - vw.scrollLeft; ph.style.display = x >= 0 && x <= vw.clientWidth ? 'block' : 'none'; ph.style.transform = `translateX(${vw.offsetLeft + x}px)`;
     } else { ph.style.display = 'none'; if (PL.dirty) plDraw(); }
   }
@@ -1346,7 +1381,7 @@ let askDone = null;
 function plAsk(title, text, fields, words) {
   if (askDone) askDone(null); const f = $('#plAsk');
   f.innerHTML = `<h4>${esc(title)}</h4>${text ? `<p>${esc(text)}</p>` : ''}${fields.map(([l, v], i) => `<label>${esc(l)}<input name="f${i}" ${words ? '' : 'inputmode="decimal"'} value="${esc(String(v))}"></label>`).join('')}<div class="row"><button type="button" class="btn" id="askNo">Cancel</button><button class="btn">OK</button></div>`;
-  f.classList.add('on'); f.elements.f0.focus(); f.elements.f0.select();
+  f.classList.add('on'); if (fields.length) { f.elements.f0.focus(); f.elements.f0.select(); } else f.querySelector('.row .btn:last-child').focus();
   return new Promise(ok => {
     askDone = r => { askDone = null; f.classList.remove('on'); ok(r); }; $('#askNo').onclick = () => askDone(null);
     f.onsubmit = e => { e.preventDefault(); const r = fields.map((x, i) => words ? f.elements['f' + i].value : parseFloat(f.elements['f' + i].value.replace(',', '.'))); askDone(!words && r.some(isNaN) ? null : r); };
@@ -1361,7 +1396,7 @@ const MENU = [['Undo', 'Ctrl Z', Edits.undo], ['Redo', 'Ctrl Shift Z', Edits.red
   ['Fades or crossfade', 'Ctrl F', Edits.fades], ['Fade in to the cursor', 'D', () => Edits.fadeTo('L')], ['Fade out from the cursor', 'G', () => Edits.fadeTo('R')], 0,
   ['Nudge later, earlier', '+  -', () => Edits.nudge(1)], ['Next clip edge', 'Tab', () => Edits.edge(1)], ['Zoom on the selection', 'E', Edits.zoomSel], ['Loop the selection', 'L', () => $('#plLoop').onclick()], 0,
   ['Back to the session as it was', '', Edits.reset]];
-function plMenuAt(x, y) { menuAt(MENU, x, y); }
+function plMenuAt(x, y) { menuAt(ED.kept ? [...MENU, ['Bring back my last edits', '', edBringBack]] : MENU, x, y); }
 $('#plCv').addEventListener('contextmenu', e => { e.preventDefault(); if (!PL.view || !PL.rows.length) return; const h = plHit(e); if (h.c && !ED.pick.has(h.c.id) && !(hasRange() && ED.sel.rows.includes(h.i) && h.p >= ED.sel.a && h.p <= ED.sel.b)) edPick(edMates(h.i, h.c).map(c => c.id)); plMenuAt(e.clientX, e.clientY); });
 $('#plEdit').onclick = () => { if ($('#plMenu').classList.contains('on')) { plMenuOff(); return; } const b = $('#plEdit').getBoundingClientRect(); plMenuAt(b.left, b.bottom + 4); };
 
@@ -1377,7 +1412,37 @@ $('#plFollow').onclick = () => { PL.follow = !PL.follow; store('plFollow', PL.fo
 $('#plUndo').onclick = Edits.undo; $('#plRedo').onclick = Edits.redo;
 $('#plFit').onclick = () => { PL.fit = true; plResize(); }; $('#plZoom').oninput = e => plZoomTo(+e.target.value);
 $$('#plH [data-h]').forEach(b => b.onclick = () => { const vw = $('#plView'), top = vw.scrollTop / PL.rowH; PL.rowH = +b.dataset.h; store('plRowH', PL.rowH); plRows(); vw.scrollTop = top * PL.rowH; });
-$('#plTakes').onclick = () => { PL.showTakes = !PL.showTakes; plRows(); };
+// ---- hearing the takes that are not used: PL.hear has its own mutes, those of the session are left alone
+const muteOf = i => PL.hear ? PL.hear.st[i] : PL.state[i];
+const hearHas = mode => PL.view.Tracks.some((t, i) => t.Take && !!t.Old === (mode === 'old') && ED.clips[i].length) || mode === 'unused' && isProj && hearFree().length > 0;
+function hearRows(v) { // old takes go under their track
+  const all = v.Tracks.map((t, i) => i), rows = all.filter(i => !v.Tracks[i].Take), h = PL.hear && PL.hear.mode, lanes = h ? all.filter(i => v.Tracks[i].Take && !!v.Tracks[i].Old === (h === 'old') && ED.clips[i].length) : [];
+  for (const [id, m] of [['#tkOld', 'old'], ['#tkUn', 'unused']]) { $(id).classList.toggle('on', h === m); $(id).classList.toggle('none', !hearHas(m)); }
+  if (h !== 'old') return [...rows, ...lanes]; const out = [], left = new Set(lanes);
+  for (const i of rows) { out.push(i); for (const k of lanes) if (left.has(k) && v.Tracks[k].Of.toLowerCase() === v.Tracks[i].Name.toLowerCase()) { out.push(k); left.delete(k); } } return [...out, ...left];
+}
+const hearFree = () => [...PL.takeAt.values()].filter(c => !ED.clips.some((k, i) => !PL.view.Tracks[i].Take && k.some(x => x.Src === c.Src))).sort(byStart); // of a FLPTX session
+function hearLanes() { // its takes that are not used now, on the lanes kept for them
+  const lanes = PL.view.Tracks.map((t, i) => i).filter(i => PL.view.Tracks[i].Take), next = lanes.map(() => []); for (const c of hearFree()) { const l = next.find(l => !l.length || endOf(l[l.length - 1]) <= c.Start); if (l) l.push({ ...c, id: ++edId }); }
+  ED.clips = [...ED.clips]; lanes.forEach((i, n) => { ED.clips[i] = next[n]; edPush(i, next[n]); }); if (PL.hear) hearSend();
+}
+function hearSend() { const h = PL.hear, T = PL.view.Tracks; if (h) { const solo = T.some((t, i) => t.Take && h.st[i].solo); h.on = T.map((t, i) => t.Take ? ED.clips[i].length > 0 && !h.st[i].mute && (!solo || h.st[i].solo) : !h.st[i].mute || h.st[i].solo); } PL.dirty = true; return App().PlayerListen(h ? h.on : []).then(plAgain); }
+function muteTap(i, mute) { const st = muteOf(i); if (mute) st.mute = !st.mute; else st.solo = !st.solo; trackSync(i); if (PL.hear) hearSend(); else { plSend(i); edSave(); } }
+async function hear(mode, stay) { // 'old', 'unused' or '' for the mix
+  if (!PL.view || REC.on) return; const v = PL.view; if (PL.hear && PL.hear.mode === mode) { if (stay) return; mode = ''; }
+  if (mode && !hearHas(mode)) { plSay(mode === 'old' ? 'This session has no old takes' : 'This session has no unused takes'); return; }
+  if (mode === 'unused' && isProj) hearLanes();
+  const lanes = v.Tracks.map((t, i) => i).filter(i => v.Tracks[i].Take && !!v.Tracks[i].Old === (mode === 'old') && ED.clips[i].length);
+  const bare = mode === 'old' ? [...new Set(lanes.flatMap(i => ED.clips[i].map(c => c.Src)))].filter(s => !v.Sources[s].Missing && !v.Sources[s].drawn) : [];
+  if (bare.length) { plSay('Drawing the old takes...'); const p = await App().PlayerPeaks(bare); if (PL.view !== v) return; bare.forEach((s, n) => { PL.peaks[s] = peaksOf({ Peaks: p && p[n] }); v.Sources[s].drawn = true; }); }
+  PL.hear = mode ? { mode, st: v.Tracks.map((t, i) => ({ mute: t.Take ? !lanes.includes(i) : t.Kind !== 'Beat' || PL.state[i].mute, solo: false })) } : null;
+  ED.pick = new Set(); plLength(); hearSend(); plRows(); strips.forEach((q, m) => stripSync(m));
+  if (mode) { const r = PL.rows.findIndex(i => v.Tracks[i].Take), vw = $('#plView'); if ((r + 1) * PL.rowH > vw.scrollTop + vw.clientHeight || r * PL.rowH < vw.scrollTop) vw.scrollTop = Math.max(0, r - 1) * PL.rowH; }
+  const n = lanes.reduce((n, i) => n + ED.clips[i].length, 0), beat = v.Tracks.some((t, i) => t.Kind === 'Beat' && !PL.state[i].mute);
+  plSay(mode ? `${n} ${mode} take${n > 1 ? 's' : ''}${beat ? ', on the beat' : ''}. The takes in use are muted. S on a line hears it alone. Drag a take onto a track to use it` : 'Back to the mix');
+}
+$('#tkOld').onclick = () => hear('old'); $('#tkUn').onclick = () => hear('unused');
+
 $('#plView').addEventListener('scroll', () => { PL.dirty = true; });
 function plWheel(e) {
   const vw = $('#plView');
@@ -1391,9 +1456,197 @@ $('#plBounce').onclick = e => { if (!needSession()) return; const r = $('#plBoun
 function plFull(on) { document.body.classList.toggle('plfull', on); try { on ? window.runtime.WindowFullscreen() : window.runtime.WindowUnfullscreen(); } catch (e) {} setTimeout(plResize, 200); }
 $('#plFull').onclick = () => plFull(!document.body.classList.contains('plfull'));
 
+// ---- recording: the microphone goes through the same clock as the playback, so a take can be placed to the sample
+const wholeTake = (c, frames) => { const at = c.Start - c.Off; return { ...c, id: 0, Start: Math.max(0, at), Off: Math.max(0, -at), Len: frames - Math.max(0, -at), In: 0, Out: 0, Gain: 0, Env: -1, Side: -1, Muted: false }; };
+const recNum = (k, d) => { const x = parseFloat(recall(k)); return isNaN(x) ? d : x; }, recall = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+Object.assign(REC, { name: '', busy: false, node: null, src: null, dev: '', input: Math.round(recNum('rcInput', 0)), pre: Math.round(recNum('rcPre', 1)), shift: recNum('rcShift', 0), late: false, tap: null, pk: [0, 0], lv: 0 });
+const RECJS = `registerProcessor('flptx-mic', class extends AudioWorkletProcessor {
+  constructor() { super(); this.fresh(); }
+  fresh() { this.a = new Float32Array(2048); this.b = new Float32Array(2048); this.n = 0; }
+  process(inputs) {
+    const i = inputs[0], l = i && i[0], r = i && (i[1] || i[0]);
+    if (!this.n) this.t = currentTime;
+    if (l) { this.a.set(l, this.n); this.b.set(r, this.n); }
+    this.n += 128;
+    if (this.n >= 2048) { this.port.postMessage({ t: this.t, a: this.a, b: this.b, two: !!(i && i[1]) }, [this.a.buffer, this.b.buffer]); this.fresh(); }
+    return true;
+  }
+})`;
+function recClose() {
+  if (REC.stream) REC.stream.getTracks().forEach(t => t.stop()); if (REC.src) REC.src.disconnect(); if (REC.node) { REC.node.port.onmessage = null; REC.node.disconnect(); }
+  REC.stream = REC.src = REC.node = null; REC.lv = 0; recMeter();
+}
+async function recOpen() { // the microphone; what went wrong, or ''
+  if (REC.stream && REC.stream.active) { await PL.ctx.resume(); return ''; }
+  recClose(); const ctx = plCtx(), want = recall('rcDev');
+  if (ctx.sampleRate !== SR()) return `This computer plays at ${ctx.sampleRate} Hz only: recording needs ${SR()}`;
+  if (!navigator.mediaDevices || !ctx.audioWorklet) return 'Recording does not work on this system';
+  await ctx.resume(); const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: { ideal: 2 }, sampleRate: { ideal: SR() }, latency: { ideal: .01 } };
+  try {
+    try { REC.stream = await navigator.mediaDevices.getUserMedia({ audio: want ? { ...raw, deviceId: { exact: want } } : raw }); }
+    catch (e) { if (!want || !/NotFound|Overconstrained/.test(e.name)) throw e; REC.stream = await navigator.mediaDevices.getUserMedia({ audio: raw }); plSay('The microphone chosen before is not there: the usual one is used'); }
+    if (!REC.worklet) { REC.worklet = true; const u = URL.createObjectURL(new Blob([RECJS], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); }
+  } catch (e) {
+    recClose(); return /NotAllowed|Security/.test(e.name) ? 'The microphone is blocked. In Windows: Settings, Privacy, Microphone, let desktop apps use it' : /NotFound/.test(e.name) ? 'No microphone was found. Plug it in and try again' : /NotReadable/.test(e.name) ? 'The microphone is used by another program, or it does not answer. Close the other one and try again' : 'The microphone could not be opened: ' + e.message;
+  }
+  const t = REC.stream.getAudioTracks()[0], s = t.getSettings(); REC.dev = s.deviceId || 'default'; REC.label = t.label; REC.inLat = s.latency > 0 && s.latency < .2 ? s.latency : .01;
+  REC.src = ctx.createMediaStreamSource(REC.stream); REC.node = new AudioWorkletNode(ctx, 'flptx-mic', { channelCount: 2, channelCountMode: 'max', channelInterpretation: 'discrete' });
+  const quiet = ctx.createGain(); quiet.gain.value = 0; REC.src.connect(REC.node); REC.node.connect(quiet); quiet.connect(ctx.destination); REC.node.port.onmessage = e => recChunk(e.data);
+  t.onended = () => { if (REC.on) recStop(false, 'The microphone was unplugged. '); recClose(); };
+  return '';
+}
+const recOut = () => PL.ctx.outputLatency || PL.ctx.baseLatency || .02;
+function recDelay() { // seconds between what is heard and what comes back from the microphone
+  let d = null; try { d = JSON.parse(recall('rcDelay:' + REC.dev)); } catch (e) {}
+  const known = d && d.s > 0; let s = known ? d.s : recOut() + REC.inLat; if (known && Math.abs(recOut() - d.out) > .015) s += recOut() - d.out; // other headphones
+  return { s: s + REC.shift / 1000, known };
+}
+function recPeak(x) { let m = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (v > m) m = v; } return m; }
+function recChunk(d) {
+  const p = [recPeak(d.a), d.two ? recPeak(d.b) : 0]; REC.two = d.two; REC.pk = REC.pk.map((x, i) => Math.max(p[i], x * .85));
+  if (REC.tap) REC.tap(d);
+  const pk = p[d.two ? REC.input : 0]; REC.lv = Math.max(pk, REC.lv * .85); if (pk > .98) REC.hot = performance.now() + 1500; recMeter();
+  if (!REC.on || REC.done) return;
+  if (REC.t0 === null) REC.t0 = d.t;
+  const m = d.two && REC.input ? d.b : d.a; let f = m; if (REC.st) { f = new Float32Array(2 * d.a.length); for (let i = 0; i < d.a.length; i++) { f[2 * i] = f[2 * i + 1] = m[i]; } }
+  REC.frames += d.a.length; REC.wave.push([d.t, recPeak(f)]); const b = new Uint8Array(f.buffer); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+  REC.chain = REC.chain.then(() => App().RecData(btoa(s))).then(m => { if (m && !REC.bad) { REC.bad = m; recStop(); } }).catch(() => {});
+}
+function recMeter() { const w = Math.sqrt(Math.min(1, REC.lv)) * 100; $$('.rcm').forEach(m => { m.firstElementChild.style.width = w.toFixed(1) + '%'; m.classList.toggle('hot', REC.hot > performance.now()); }); }
+async function recArm(i) {
+  if (REC.on) return; REC.row = i; REC.name = i >= 0 ? PL.view.Tracks[i].Name : ''; plRows(); if (i < 0) { recClose(); return; }
+  const e = await recOpen(); plSay(e || `Ready to record on ${REC.name}: press the red button or F12${recDelay().known ? '' : '. First time: Mic, Measure the delay'}`);
+}
+const recRow = () => { const i = ED.sel.rows[0] !== undefined ? ED.sel.rows[0] : REC.row; return i >= 0 && PL.view && PL.view.Tracks[i] && !PL.view.Tracks[i].Take ? i : -1; };
+async function recToggle() { if (REC.on) { await recStop(); return; } if (REC.busy || busy || !PL.view || !isProj) return; REC.busy = true; try { await recStart(); } finally { REC.busy = false; } }
+async function recStart() {
+  plStopAudio(); $('#plPop').classList.remove('on'); if (PL.hear) await hear('');
+  if (REC.row < 0) { plSay('Press R on the track to record on'); return; }
+  let m = await recOpen(); if (m) { plSay(m); return; }
+  const t = PL.view.Tracks[REC.row], { a, b } = ED.sel, range = b - a > SR() * .1; edSaveNow();
+  Object.assign(REC, { name: t.Name, st: t.Stereo, S: Math.max(0, Math.round(range ? a : PL.pos)), E: range ? b : Infinity, tS: null, t0: null, frames: 0, wave: [], chain: Promise.resolve(), late: false, bad: '', done: false });
+  m = await App().RecStart(t.Name, REC.S, range ? b : 0, t.Stereo ? 2 : 1); if (m) { plSay('Not recording: ' + m); return; }
+  REC.on = true; document.body.classList.add('recording'); $('#rcGo').classList.add('on'); plSay(`Recording on ${t.Name}. Space to stop`);
+  PL.pos = Math.round(REC.S - REC.pre * 4 * beatLen()); plShow(Math.max(0, PL.pos)); plPlay();
+}
+function recTick(p) {
+  PL.dirty = true; if (p > PL.len - SR() * 2) { PL.len += SR() * 60; plResize(); }
+  if (p >= REC.E && !REC.done) recStop();
+}
+function recDraw(g, X, k, W, top) {
+  const row = PL.rows.indexOf(REC.row); if (row < 0 || REC.tS === null) return;
+  const y = top(row), h = PL.rowH - 1, now = Math.min(plNow(), REC.E), rt = recDelay().s; if (now <= REC.S) return;
+  g.save(); g.fillStyle = 'rgba(239,74,58,.35)'; const a = Math.max(-2, X(REC.S)), b = Math.min(W + 2, X(now)); g.fillRect(a, y + 1, b - a, h - 2); g.beginPath(); g.rect(a, y, b - a, h); g.clip(); g.fillStyle = '#ef4a3a';
+  const w = Math.max(1, 2048 * k); for (let i = REC.wave.length - 1; i >= 0; i--) { const x = X(REC.S + (REC.wave[i][0] - REC.tS - rt) * SR()); if (x < a - w) break; const q = Math.max(1, Math.sqrt(REC.wave[i][1]) * (h - 6)); g.fillRect(x, y + h / 2 - q / 2, w + .5, q); }
+  g.restore();
+}
+const recWait = ms => new Promise(ok => setTimeout(ok, ms));
+async function recStop(drop, why) {
+  if (!REC.on || REC.stopping) return; REC.stopping = true;
+  const tP = PL.ctx.currentTime, rt = recDelay().s, full = REC.tS !== null && plNow() >= REC.E; if (REC.tS === null || tP < REC.tS) drop = true;
+  plStopAudio(); // the end of the sound is still on its way in
+  if (!drop && !REC.bad) { const till = (full ? REC.tS + (REC.E - REC.S) / SR() : tP) + Math.max(0, rt) + .1, t0 = performance.now(); while (REC.t0 !== null && REC.t0 + REC.frames / SR() < till && performance.now() - t0 < 3000 && REC.stream && REC.stream.active) await recWait(20); }
+  REC.done = true; await REC.chain; await recWait(0);
+  const off = REC.t0 === null || REC.tS === null ? 0 : Math.round((REC.tS + rt - REC.t0) * SR()), t = await App().RecStop(REC.S - off, !!drop);
+  REC.on = REC.stopping = false; document.body.classList.remove('recording'); $('#rcGo').classList.remove('on'); PL.pos = REC.S; PL.dirty = true;
+  if (drop) { plSay((why || '') + 'Stopped before the start: nothing was recorded'); return; }
+  if (!t.Source || !(t.Source.Frames > 0)) { plSay(`${why || ''}The take is not on the track: ${t.Error || 'the microphone sent nothing'}`); return; }
+  PL.view.Sources[t.Src] = t.Source; PL.peaks[t.Src] = peaksOf(t.Source); t.Source.Peaks = null;
+  const n = Math.min(t.Source.Frames - Math.max(0, off), full ? REC.E - REC.S : Infinity), S = REC.S + Math.max(0, -off), c = { Name: t.Name, Src: t.Src, Start: S, Len: n, Off: Math.max(0, off), In: 0, Out: 0, Gain: 0, Env: -1, Side: -1, Muted: false, id: ++edId };
+  PL.takeAt.set(t.Src, wholeTake(c, t.Source.Frames));
+  if (n > 64) { const next = [...ED.clips]; next[REC.row] = placeClips(next[REC.row], [c]); edCommit(next, 'Record'); edSaveNow(); }
+  if (full) PL.pos = REC.S; else edSelect(REC.S, REC.S, [REC.row], [c.id]);
+  if (dockOn() && page === 3) loadPage(3);
+  const w = []; if (why) w.push(why.trim()); if (t.Error || REC.bad) w.push(t.Error || REC.bad); if (REC.late) w.push('The computer could not keep up: this take may be out of time. Close other programs and do it again.');
+  if (t.Peak >= .985) w.push('It is too loud and may crackle: turn the gain down.'); else if (t.Peak < .003) w.push('Almost nothing was heard: check the microphone and the input in Mic.'); else if (t.Peak < .03) w.push('It is very quiet: turn the gain up.');
+  if (!recDelay().known) w.push('If it sounds early or late: Mic, Measure the delay.');
+  plSay(`${t.Name} is on ${REC.name}. ` + w.join(' '));
+}
+
+// the delay: clicks go out of the headphones, held against the microphone, and are looked for in what comes in
+function recFind(env, at, rate) { // at: when each click left, in seconds from the start of env
+  const ms = Math.round(rate / 1000), N = Math.floor(env.length / ms), E = new Float32Array(N); for (let i = 0; i < N; i++) for (let j = 0; j < ms; j++) E[i] = Math.max(E[i], env[i * ms + j]);
+  const mid = l => [...l].sort((x, y) => x - y)[l.length >> 1], floor = mid(Array.from(E)) || 1e-6; let best = 0, lag = -1;
+  for (let d = 0; d < 700; d++) { const v = mid(at.map(t => E[Math.round(t * 1000) + d] || 0)); if (v > best) { best = v; lag = d; } }
+  if (best < .004 || best < floor * 6) return { error: 'The clicks were not heard. Hold a headphone right against the microphone, turn it up, and try again' };
+  const d = at.map(t => { const a = Math.round((t * 1000 + lag - 12) * ms), z = Math.round((t * 1000 + lag + 4) * ms); let m = 0; for (let i = Math.max(0, a); i < z; i++) if (env[i] > m) m = env[i]; for (let i = Math.max(0, a); i < z; i++) if (env[i] > m * .4) return i / rate - t; return NaN; }).filter(x => !isNaN(x));
+  const s = mid(d), good = d.filter(x => Math.abs(x - s) < .0015).length; return good < at.length - 2 ? { error: 'The clicks were heard, but not clearly enough. Try again, louder or closer' } : { s };
+}
+async function recMeasure() {
+  if (REC.on || REC.busy) return ''; const e = await recOpen(); if (e) return e; REC.busy = true; plStopAudio();
+  try {
+    const ctx = PL.ctx, R = SR(), gaps = [0, .37, .83, 1.21, 1.72, 2.05, 2.51, 2.88], t1 = ctx.currentTime + .5, parts = []; REC.tap = d => parts.push(d);
+    const buf = ctx.createBuffer(1, Math.round(R * .006), R), x = buf.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.sin(2 * Math.PI * 2500 * i / R) * (1 - i / x.length) * .7;
+    for (const g of gaps) { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(t1 + g); }
+    await recWait(4400); REC.tap = null; if (!parts.length) return 'The microphone sent nothing';
+    const peak = k => Math.max(...parts.map(p => recPeak(p[k]))), k = REC.two && REC.input ? 'b' : 'a', env = new Float32Array(parts.length * 2048); let last = 0;
+    if (peak(k) < .002) return 'The microphone sends silence: check it, and the input above';
+    parts.forEach((p, n) => p[k].forEach((v, i) => { env[n * 2048 + i] = Math.abs(v - last); last = v; })); // the clicks are high: this drops hum
+    const r = recFind(env, gaps.map(g => t1 + g - parts[0].t), R); if (r.error) return r.error;
+    store('rcDelay:' + REC.dev, JSON.stringify({ s: r.s, out: recOut() })); return '';
+  } finally { REC.tap = null; REC.busy = false; }
+}
+async function recSettings() {
+  if (REC.on) return; const p = $('#plPop'), b = $('#rcSet').getBoundingClientRect(); p.innerHTML = '<div class="rset"><p>Opening the microphone...</p></div>'; p.style.left = Math.max(8, Math.min(b.left, innerWidth - 370)) + 'px'; p.style.top = b.bottom + 6 + 'px'; p.style.width = '340px'; p.classList.add('on');
+  let e = await recOpen(); const l = navigator.mediaDevices ? (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId !== 'communications') : [];
+  const draw = note => {
+    const d = REC.stream ? recDelay() : null, o = (v, t, c) => `<option value="${attr(v)}"${c ? ' selected' : ''}>${esc(t)}</option>`;
+    p.innerHTML = `<div class="rset"><label>Microphone<select id="rsDev">${l.map(x => o(x.deviceId, x.label || 'Microphone', x.deviceId === (REC.dev || recall('rcDev')))).join('')}</select></label><label>Input<select id="rsIn">${o('0', 'Input 1 (left)', !REC.input)}${o('1', 'Input 2 (right)', REC.input)}</select></label><div class="rcm"><i></i></div>
+      <label>Count-in<select id="rsPre">${[0, 1, 2].map(n => o(n, n ? n + (n > 1 ? ' bars' : ' bar') : 'None', REC.pre === n)).join('')}</select></label>
+      <p>${note || e ? `<b>${esc(note || e)}</b>` : d.known ? `Delay measured: ${(d.s * 1000 - REC.shift).toFixed(1)} ms. It is taken off every take. Measure again if you change headphones or sound card.` : 'Every computer has a small delay. Hold a headphone against the microphone and measure it once: takes then land in time.'}</p>
+      <button class="btn" id="rsMeas" ${e ? 'disabled' : ''}>Measure the delay</button>
+      <label style="margin-top:10px">Move takes earlier by, ms<input id="rsShift" inputmode="decimal" value="${REC.shift}"></label>
+      <p>To hear yourself without delay, turn on Direct Monitor on your sound card: FLPTX does not play your voice back while you record.</p></div>`;
+    $('#rsDev').onchange = async x => { store('rcDev', x.target.value); recClose(); e = await recOpen(); draw(); }; $('#rsIn').onchange = x => { REC.input = +x.target.value; store('rcInput', REC.input); }; $('#rsPre').onchange = x => { REC.pre = +x.target.value; store('rcPre', REC.pre); };
+    $('#rsShift').onchange = x => { const v = parseFloat(x.target.value.replace(',', '.')); REC.shift = isNaN(v) ? 0 : Math.max(-500, Math.min(500, v)); store('rcShift', REC.shift); draw(); };
+    $('#rsMeas').onclick = async () => { $('#rsMeas').disabled = true; $('#rsMeas').textContent = 'Listening to the clicks...'; draw(await recMeasure()); };
+  };
+  draw();
+}
+
+// ---- sessions made here
+async function recReady() { while (!PL.view || PL.key !== plKey()) { if ($('#home').dataset.s === 'error') return false; await recWait(30); } return true; } // the page opens a session on its own time
+async function recNew(beat) { // only the window that asks where to save it
+  if (busy || REC.on || REC.busy) return; if (askDone) askDone(null); REC.busy = true;
+  try { const r = await App().NewProject(beat && beat.Name || 'New session', beat && beat.BPM || 140, beat && beat.Path || ''); if (await loaded(r)) { if (await recReady()) plSay(!beat ? 'Drop your beat on the timeline, then press the red button to record' : beat.BPM ? `${beat.BPM} BPM, from the name of the beat. Click Tempo to change it` : 'No tempo in the name of the beat, so it is at 140 BPM: click Tempo to set it'); } } finally { REC.busy = false; }
+}
+async function recAgain(m) { if (m) { plSay(m); return false; } const at = PL.pos, vw = $('#plView'), keep = [PL.fit, $('#plZoom').value, PL.pps, vw.scrollLeft, vw.scrollTop]; if (!await openPath(curPath) || !await recReady()) return false; PL.pos = at; if (!keep[0]) { $('#plZoom').value = keep[1]; PL.fit = false; PL.pps = keep[2]; } plResize(); vw.scrollLeft = keep[3]; vw.scrollTop = keep[4]; return true; } // the project, read again
+async function recTrack(op, i, name) {
+  if (REC.on || busy || !PL.view) return; const t = i >= 0 ? PL.view.Tracks[i] : null; if (t && t.Take) return; plStopAudio();
+  if (op === 'delete' && ED.clips[i].length && !await plAsk(`Delete "${t.Name}"?`, 'Its recordings stay in the project, with the unused takes.', [], true)) return;
+  if (op === 'rename' && REC.name === t.Name) REC.name = name;
+  if (!await recAgain(await App().ProjectTrack(op, op === 'add' || op === 'clean' ? 0 : i, name || '', false))) return;
+  if (op === 'add') { const n = PL.view.Tracks.findLastIndex(t => !t.Take), vw = $('#plView'); vw.scrollTop = vw.scrollHeight; edSelect(PL.pos, PL.pos, [n]); plSay(`${PL.view.Tracks[n].Name} added. Double-click its name to rename it`); }
+}
+function recRename(i) { // in place, in the head of the track
+  const t = PL.view && PL.view.Tracks[i], b = $(`.dhead[data-i="${i}"] .nm b`); if (!isProj || !t || t.Take || !b || REC.on || busy) return;
+  const f = document.createElement('input'); f.className = 'rnm'; f.value = t.Name; f.spellcheck = false; b.replaceWith(f); f.focus(); f.select(); let done = false;
+  const end = ok => { if (done) return; done = true; const n = f.value.trim(); if (ok && n && n !== t.Name) recTrack('rename', i, n); else plRows(); };
+  f.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') end(true); else if (e.key === 'Escape') end(false); }; f.onblur = () => end(true);
+}
+const trackItems = i => { const t = PL.view && i >= 0 ? PL.view.Tracks[i] : null, any = PL.view && PL.view.Tracks.some((t, k) => !t.Take && !ED.clips[k].length); return [['New track', '', () => recTrack('add')], ...(t && !t.Take ? [[`Rename "${t.Name}"`, '', () => recRename(i)], [`Delete "${t.Name}"`, '', () => recTrack('delete', i)]] : []), ...(any ? [['Delete the empty tracks', '', () => recTrack('clean')]] : [])]; };
+$('#plHeads').addEventListener('contextmenu', e => { if (!isProj || REC.on) return; e.preventDefault(); const h = e.target.closest('.dhead'), i = h ? +h.dataset.i : -1; if (i >= 0) edSelect(ED.sel.a, ED.sel.b, [i]); menuAt(trackItems(i), e.clientX, e.clientY); });
+async function recTempo() { if (REC.on || busy) return; const r = await plAsk('Tempo', 'The clips stay where they are.', [['BPM', +BPM().toFixed(2)]]); if (r) await recAgain(await App().ProjectBPM(r[0])); }
+async function recImport(p, at, beat, track) { if (REC.on || busy) return; plStopAudio(); const first = !ED.clips.some(l => l.length) && (!track || track === 'Beat'), had = PL.view.Tracks.filter(t => !t.Take).length; plSay('Reading the sound...'); const m = await App().ProjectImport(p || '', Math.round(at || 0), track || ''); if (m === '-') { plSay(''); return; } if (await recAgain(m)) plSay((first ? 'The beat is in' : track && PL.view.Tracks.filter(t => !t.Take).length > had ? `The sound is on a new track: it does not fit on ${track}` : 'The sound is in') + (first && !(beat && beat.BPM) ? `. No tempo in its name: click Tempo to set it, it is at ${+BPM().toFixed(2)} BPM` : first ? `, at ${+BPM().toFixed(2)} BPM from its name. Click Tempo to change it` : beat && beat.BPM && Math.abs(beat.BPM - BPM()) > .5 ? `. Its name says ${beat.BPM} BPM, the session is at ${+BPM().toFixed(2)}: Track, Tempo to change it` : '')); }
+function dropRow(y) { const vw = $('#plView'), i = PL.rows[Math.floor((y - vw.getBoundingClientRect().top - $('#plCv').offsetTop + vw.scrollTop) / PL.rowH)]; return i === undefined || PL.view.Tracks[i].Take ? -1 : i; }
+function dropSpot(x, y) { // where a dropped sound goes: on a bar of the track aimed at. Under the tracks: the Beat track while it is empty, or a new one
+  const b = $('#plView').getBoundingClientRect(); if (!isProj || !PL.view || !(x > b.left && x < b.right && y > b.top && y < b.bottom)) return { at: -1, row: -1 };
+  let row = dropRow(y); const beat = PL.view.Tracks.findIndex((t, i) => t.Name === 'Beat' && !ED.clips[i].length); if (row < 0) row = beat;
+  if (row >= 0 && row === beat && !ED.clips.some(l => l.length)) return { at: 0, row }; const bar = beatLen() * 4; return { at: Math.max(0, Math.round((x - b.left + $('#plView').scrollLeft) / PL.pps * SR() / bar) * bar), row };
+}
+async function dropSound(p, x, y) {
+  if (REC.on || busy || REC.busy) return; const b = await App().BeatInfo(p); if (askDone || covered()) return;
+  if (isProj && PL.view) { const d = dropSpot(x, y); recImport(p, Math.max(0, d.at), b, d.row >= 0 ? PL.view.Tracks[d.row].Name : ''); } else if (!curPath) recNew(b); else plSay('A sound can only be dropped in a FLPTX Studio session: File, FLPTX Studio');
+}
+const dropLine = at => { if (REC.dropAt !== at) { REC.dropAt = at; PL.dirty = true; } };
+document.addEventListener('dragover', e => { const { at, row } = dropSpot(e.clientX, e.clientY); if (at >= 0 && REC.dropAt !== at) $('#plCur').textContent = fmtB(at); REC.dropRow = row; PL.dirty = true; dropLine(REC.on ? -1 : at); }); for (const n of ['drop', 'dragend']) document.addEventListener(n, () => dropLine(-1)); document.addEventListener('dragleave', e => { if (!e.relatedTarget) dropLine(-1); });
+$('#rcGo').onclick = recToggle; $('#plTempo').onclick = () => { if (isProj) recTempo(); }; $('#rcSet').onclick = recSettings;
+
 // ---- keys
 document.addEventListener('keydown', e => {
   const cm = e.ctrlKey || e.metaKey;
+  if (REC.on) { if (['Escape', ' ', 'Enter', 'F12'].includes(e.key)) recStop(); e.preventDefault(); return; }
+  if (e.key === 'F12' && isProj && !askDone && !covered()) { e.preventDefault(); recToggle(); return; }
   if (cm && e.key.toLowerCase() === 'o') { e.preventDefault(); if (!busy) pickFile(); return; } if (cm && e.key === 'Enter') { e.preventDefault(); openConvert(); return; } if (cm && e.key === '=') { e.preventDefault(); dock(1); return; } if (e.key === 'F11') { e.preventDefault(); plFull(!document.body.classList.contains('plfull')); return; }
   if (e.key === 'Escape') { if (askDone) askDone(null); else if (covered()) { drawer(false); sheet(false); } else if ($('#plPop').classList.contains('on')) $('#plPop').classList.remove('on'); else if ($('#plMenu').classList.contains('on')) plMenuOff(); else if (document.body.classList.contains('plfull')) plFull(false); else if (PL.view) edSelect(plNow(), plNow(), ED.sel.rows); return; }
   if (askDone || covered() || /^(SELECT|TEXTAREA)$/.test(e.target.tagName) || e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
@@ -1408,15 +1661,53 @@ document.addEventListener('keydown', e => {
 $('#player').addEventListener('mouseup', e => { const b = e.target.closest('button'); if (b && !b.closest('.pask')) b.blur(); });
 $('#plZoom').addEventListener('change', e => e.target.blur());
 new ResizeObserver(plResize).observe($('#plView')); new ResizeObserver(plResize).observe($('#plDaw'));
-// ---- Theme -------------------------------------------------------------------------------
-function setTheme(t, save) {
-  document.documentElement.dataset.theme = t; PL.dirty = true;
-  $('#theme').title = t === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
-  try { localStorage.setItem('theme', t); } catch (e) {}
-  try { t === 'light' ? window.runtime.WindowSetLightTheme() : window.runtime.WindowSetDarkTheme(); } catch (e) {}
-  if (save) { cfg.Theme = t; saveCfg(false); }
+// ---- Themes ------------------------------------------------------------------------------
+// dark and light are written out in the style sheet. The others are one of them, moved to a colour: hue, saturation,
+// how much lighter, the two accents, the selected tools, the figures of the display
+const THEMES = [
+  ['dark', 'Dark', 'dark'], ['light', 'Light', 'light'],
+  ['studio', 'Studio grey', 'dark', 203, 13, 12, '#f07a1e', '#d1480f', '#4a8fb5', '#ffb45e'],
+  ['strawberry', 'Strawberry', 'dark', 350, 26, 2, '#e5203a', '#b3124a', '#3f9a4a', '#ff8f8f'],
+  ['tangerine', 'Tangerine', 'dark', 24, 24, 3, '#e8660c', '#c43a10', '#c9791a', '#ffb347'],
+  ['lime', 'Lime', 'dark', 128, 16, 3, '#3f8f2f', '#1f7a55', '#4b9a35', '#b4f06a'],
+  ['ocean', 'Ocean', 'dark', 208, 38, 4, '#0f86c9', '#3a55d6', '#2788c4', '#7ad7ff'],
+  ['grape', 'Grape', 'dark', 268, 28, 3, '#9a3ff0', '#d02f95', '#8650d8', '#d0a3ff'],
+  ['midnight', 'Midnight', 'dark', 228, 14, -5, '#3b63e8', '#7a3be0', '#3a62d8', '#9db4ff'],
+  ['mono', 'Mono', 'dark', 0, 0, 0, '#6d6d6d', '#4c4c4c', '#707070', '#e8e8e8'],
+  ['cream', 'Cream', 'light', 38, 34, 0, '#c9520a', '#a8321c', '#b06a1c', '#ffc46b'],
+  ['rose', 'Rose', 'light', 342, 20, 0, '#cf2560', '#8f35b8', '#c2457a', '#ff9dbd']];
+function skinHex(hex, h, s, up, k) { // the same lightness, moved by up, in the hue of the theme
+  const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), l = Math.max(.02, Math.min(.98, (Math.max(...v) + Math.min(...v)) / 2 + up * k / 100)), a = s / 100 * Math.min(l, 1 - l);
+  return '#' + [0, 8, 4].map(n => { const q = (n + h / 30) % 12; return Math.round((l - a * Math.max(-1, Math.min(q - 3, 9 - q, 1))) * 255).toString(16).padStart(2, '0'); }).join('');
 }
-$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true);
+const SKINVARS = { // how much of the lightening each one gets
+  bg: 1, panel: 1, panel2: 1, border: 1, field: 1, hover: 1, btn: 1, press: 1, raised: 1, strip: 1, chip: 1, edge: 1, slot: .4, knob: 1, thumb: 1, text: .1, muted: .7, soft: .4,
+  'd-bar': 1, 'd-bar2': 1, 'd-head': 1, 'd-sel': 1, 'd-cell': 1, 'd-line': .8, 'd-text': .1, 'd-dim': .7, 'd-btn': 1, 'd-btnh': 1, 'd-ruler': 1 };
+function skinOf(t) { // what the theme changes: the variables of the page and the colours of the timeline
+  const [, , mode, h, s, up, a, b, tool, lcd] = t; if (h === undefined) return { vars: {}, pal: null };
+  const root = document.documentElement, keep = root.getAttribute('style'); root.removeAttribute('style'); root.dataset.theme = mode; const cs = getComputedStyle(root), vars = {};
+  for (const k in SKINVARS) { const soft = /text|muted|soft|dim/.test(k); vars['--' + k] = skinHex(cs.getPropertyValue('--' + k).trim(), h, soft ? s * .5 : s, up, SKINVARS[k]); }
+  if (keep) root.setAttribute('style', keep);
+  const lit = mode === 'light'; Object.assign(vars, { '--orange': a, '--orange2': a, '--purple': b, '--purple2': b, '--tool': tool, '--d-lcdt': lcd, '--accent': lit ? a : lcd, '--same': lit ? b : lcd });
+  const P = PAL[mode], pal = { ...P }; for (const k of ['bg', 'alt', 'sel', 'line', 'grid', 'grid2', 'ruler']) pal[k] = skinHex(P[k], h, s, up, 1); for (const k of ['text', 'dim']) pal[k] = skinHex(P[k], h, s * .5, up, .6);
+  pal.mark = lit ? a : lcd; pal.fill = [lit ? '#ffffff' : pal.bg, P.fill[1]]; return { vars, pal };
+}
+function setTheme(id, save) {
+  const t = THEMES.find(x => x[0] === id) || THEMES[0], root = document.documentElement, k = skinOf(t); id = t[0];
+  root.removeAttribute('style'); root.dataset.theme = t[2]; for (const v in k.vars) root.style.setProperty(v, k.vars[v]);
+  SKIN.id = id; SKIN.pal = k.pal; PL.dirty = true;
+  try { localStorage.setItem('theme', t[2]); localStorage.setItem('skin', id); } catch (e) {}
+  try { t[2] === 'light' ? window.runtime.WindowSetLightTheme() : window.runtime.WindowSetDarkTheme(); } catch (e) {}
+  if (save) { cfg.Theme = id; saveCfg(false); }
+}
+function themeMenu() {
+  const p = $('#plPop'), b = $('#theme').getBoundingClientRect(), W = 330; p.style.width = W + 'px'; p.style.left = Math.max(8, b.right - W) + 'px'; p.style.top = b.bottom + 6 + 'px';
+  p.innerHTML = '<div class="thm">' + THEMES.map(t => { const k = skinOf(t), base = PAL[t[2]], q = k.pal || base; return `<button data-t="${t[0]}"${SKIN.id === t[0] ? ' class="on"' : ''}><i style="background:${q.bg};--b:${k.vars['--d-bar'] || (t[2] === 'light' ? '#f4f5f7' : '#2b2e34')};--g:linear-gradient(90deg,${t[6] || '#ff6b1a'},${t[7] || '#8b3dff'})"></i>${t[1]}</button>`; }).join('') + '</div>';
+  document.documentElement.dataset.theme = THEMES.find(t => t[0] === SKIN.id)[2]; p.classList.add('on');
+  $$('.thm button').forEach(b => b.onclick = () => { setTheme(b.dataset.t, true); $$('.thm button').forEach(x => x.classList.toggle('on', x === b)); });
+}
+$('#theme').onclick = () => $('#plPop').classList.contains('on') && $('.thm') ? $('#plPop').classList.remove('on') : themeMenu();
+try { setTheme(localStorage.getItem('skin') || localStorage.getItem('theme') || 'dark', false); } catch (e) { setTheme('dark', false); }
 </script>
 </body>
 </html>

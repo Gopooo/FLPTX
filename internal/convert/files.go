@@ -9,6 +9,9 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"unicode/utf8"
+
+	"golang.org/x/text/encoding/charmap"
 
 	"github.com/alengaa/ptx-to-flp/internal/ptx"
 )
@@ -61,8 +64,8 @@ func FindSessions(dir string) ([]string, error) {
 // .ptx. Copies sent without a zip often arrive damaged; a zip keeps the session intact.
 func OpenZip(path string) (string, error) {
 	dest := strings.TrimSuffix(path, filepath.Ext(path))
-	if s, err := FindSessions(dest); err == nil {
-		return filepath.Dir(s[0]), nil // unpacked before
+	if d := sessionFolder(dest); d != "" {
+		return d, nil // unpacked before
 	}
 	z, err := zip.OpenReader(path)
 	if err != nil {
@@ -71,7 +74,7 @@ func OpenZip(path string) (string, error) {
 	defer z.Close()
 	found := false
 	for _, f := range z.File {
-		if strings.EqualFold(filepath.Ext(f.Name), ".ptx") && !strings.Contains(f.Name, "__MACOSX") {
+		if e := strings.ToLower(filepath.Ext(f.Name)); (e == ".ptx" || e == ptx.ProjectExt) && !strings.Contains(f.Name, "__MACOSX") {
 			found = true
 		}
 	}
@@ -80,7 +83,11 @@ func OpenZip(path string) (string, error) {
 	}
 	root, _ := filepath.Abs(dest)
 	for _, f := range z.File {
-		name := strings.ReplaceAll(f.Name, "\\", "/")
+		name := f.Name
+		if !utf8.ValidString(name) { // zipped by Windows, in its old alphabet
+			name, _ = charmap.CodePage850.NewDecoder().String(name)
+		}
+		name = strings.ReplaceAll(name, "\\", "/")
 		if strings.Contains(name, "__MACOSX/") || strings.HasPrefix(filepath.Base(name), "._") {
 			continue
 		}
@@ -99,11 +106,24 @@ func OpenZip(path string) (string, error) {
 			return "", fmt.Errorf("could not unpack %s: %w", name, err)
 		}
 	}
-	s, err := FindSessions(dest)
-	if err != nil {
-		return "", err
+	d := sessionFolder(dest)
+	if d == "" {
+		return "", ErrNoSession
 	}
-	return filepath.Dir(s[0]), nil
+	return d, nil
+}
+
+// sessionFolder finds the folder of a session, or of a project of FLPTX, in what was unpacked.
+func sessionFolder(dir string) string {
+	if s, err := FindSessions(dir); err == nil {
+		return filepath.Dir(s[0])
+	}
+	for _, in := range []string{"", "*", "*/*"} {
+		if l, _ := filepath.Glob(filepath.Join(dir, in, "*"+ptx.ProjectExt)); len(l) > 0 {
+			return filepath.Dir(l[0])
+		}
+	}
+	return ""
 }
 
 func unzipOne(f *zip.File, to string) error {

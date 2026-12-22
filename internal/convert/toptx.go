@@ -839,8 +839,12 @@ func finder(project, more string) func(string) string {
 				}
 				return nil
 			}
-			if k := strings.ToLower(d.Name()); sound.Known(k) && byName[k] == "" {
-				byName[k] = p
+			if sound.Known(strings.ToLower(d.Name())) {
+				for _, k := range ptx.NameKeys(d.Name()) {
+					if byName[k] == "" {
+						byName[k] = p
+					}
+				}
 			}
 			return nil
 		})
@@ -856,7 +860,12 @@ func finder(project, more string) func(string) string {
 		if st, err := os.Stat(s); err == nil && !st.IsDir() {
 			return s
 		}
-		return byName[strings.ToLower(winBase(s))]
+		for _, k := range ptx.NameKeys(winBase(s)) {
+			if p := byName[k]; p != "" {
+				return p
+			}
+		}
+		return ""
 	}
 }
 

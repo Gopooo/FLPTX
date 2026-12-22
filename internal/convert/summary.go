@@ -10,12 +10,13 @@ import (
 
 // Source is a resolved input: a .ptx file, or a project folder and the .ptx chosen in it.
 type Source struct {
-	PTX    string
-	Folder string // "" for a .ptx file
-	Note   string
-	Needs  bool   // some of its instruments can only be played by FL Studio
-	Lacks  string // what of an FL Studio project could not be brought in
-	FLP    string // the FL Studio project the session was made from, "" for a real one
+	PTX     string
+	Folder  string // "" for a .ptx file
+	Note    string
+	Needs   bool   // some of its instruments can only be played by FL Studio
+	Lacks   string // what of an FL Studio project could not be brought in
+	Project bool   // a project of FLPTX: PTX is its .flptx file
+	FLP     string // the FL Studio project the session was made from, "" for a real one
 }
 
 // Given is the file the user opened.
@@ -57,6 +58,9 @@ func Summary(src Source, s Settings) (out string) {
 	}()
 	if src.FLP != "" {
 		return src.Note
+	}
+	if src.Project {
+		return ProjectSummary(src.PTX)
 	}
 	res, err := ptx.ExtractTempo(src.PTX)
 	if err != nil {

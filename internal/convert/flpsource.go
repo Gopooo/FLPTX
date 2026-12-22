@@ -317,6 +317,8 @@ func SaveSession(session, audioDir, outDir, name string, edit func(*ptx.PTXAudio
 	if baked > 0 {
 		report += fmt.Sprintf("\n%d clips have a fade or a level of their own: it is in their file.\n", baked)
 	}
-	report += "\nThe effects of FL Studio are not copied.\n"
+	if side != nil {
+		report += "\nThe effects of FL Studio are not copied.\n"
+	}
 	return out, report, nil
 }

@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -27,10 +28,18 @@ type Player struct {
 	envs   []ptx.Envelope
 	view   PlayerView
 
+	hole hole   // while a take is recorded
+	only []bool // see Listen
+
 	bus []bus // by mixer track: the buses and masters, and any track no clip is on
 
 	blocks map[blockKey]*block
 	tick   int64
+}
+
+type hole struct { // a part of a track that is silent for now
+	track    int
+	from, to int64
 }
 
 type bus struct {
@@ -109,7 +118,9 @@ type PlayerMarker struct {
 
 type PlayerTrack struct {
 	Name  string
-	Take  bool // a lane of unused takes, at the place they were recorded
+	Take  bool   // a lane of takes that are not used, at the place they were recorded
+	Old   bool   // of those, one of old playlists
+	Of    string // and the track these were on
 	Kind  string
 	Color string
 	Muted bool
@@ -204,7 +215,13 @@ func OpenPlayer(ptxPath, audioDir string, progress func(float64)) (*Player, erro
 			}
 		}
 	}
-	ts = keep
+	if au.KeepEmpty { // lanes for the takes that will be replaced
+		for n := len(keep) - nRegular + 1; n <= 16; n++ {
+			keep = append(keep, stem{name: fmt.Sprintf("Unused takes %d", n), lines: []ptx.AudioLine{{Name: "takes"}}})
+		}
+	}
+	nOld := len(keep)
+	ts = append(keep, oldTakes(au)...)
 	end += int64(au.SampleRate)
 	sr := au.SampleRate
 	p := &Player{rate: sr, end: end, master: 1, blocks: map[blockKey]*block{}}
@@ -239,8 +256,12 @@ func OpenPlayer(ptxPath, audioDir string, progress func(float64)) (*Player, erro
 		}
 	}
 	l := &loader{p: p, dir: audioDir, sr: sr, files: map[string]*wav.File{}, bySrc: map[string]int{}, rate: map[string]bool{}}
+	known, missing := -1, 0
 	for ti, t := range ts {
 		progress(0.3 * float64(ti) / float64(len(ts)))
+		if ti == nOld {
+			known, missing = len(p.srcs), l.missing
+		}
 		pt := &ptrack{name: t.name, mix: -1, take: ti >= nRegular, two: len(t.lines) == 2}
 		kind, col := flp.TrackKind(t.name, len(t.lines) == 2)
 		view := PlayerTrack{Name: t.name, Kind: kind, Color: col, Stereo: len(t.lines) == 2}
@@ -265,6 +286,10 @@ func OpenPlayer(ptxPath, audioDir string, progress func(float64)) (*Player, erro
 		}
 		if pt.take {
 			view.Take, view.Kind, view.Color, pt.mute = true, "Unused takes", "#8a8f9c", true
+			if ti >= nOld {
+				view.Old, view.Of, view.Kind = true, t.of, "Old takes"
+				_, view.Color = flp.TrackKind(t.of, len(t.lines) == 2)
+			}
 		}
 		pt.clips = l.clips(t)
 		for _, c := range pt.clips {
@@ -275,6 +300,10 @@ func OpenPlayer(ptxPath, audioDir string, progress func(float64)) (*Player, erro
 		p.tracks = append(p.tracks, pt)
 		p.view.Tracks = append(p.view.Tracks, view)
 	}
+	if known < 0 {
+		known, missing = len(p.srcs), l.missing
+	}
+	l.missing = missing // an old take that is missing is not worth a word
 	p.view.Envs = p.envs
 	if side := ptx.ReadSide(ptxPath); side != nil {
 		for i := range p.view.Sources {
@@ -297,11 +326,11 @@ func OpenPlayer(ptxPath, audioDir string, progress func(float64)) (*Player, erro
 			defer wg.Done()
 			for {
 				i := int(next.Add(1)) - 1
-				if i >= len(p.srcs) {
+				if i >= known {
 					return
 				}
 				p.view.Sources[i].Peaks = p.srcs[i].peaks()
-				progress(0.3 + 0.5*float64(done.Add(1))/float64(len(p.srcs)))
+				progress(0.3 + 0.5*float64(done.Add(1))/float64(max(1, known)))
 			}
 		}()
 	}
@@ -683,7 +712,7 @@ func (p *Player) mix(pos int64, n int, levels []float32) []float32 {
 		solo = solo || t.solo
 	}
 	for ti, t := range p.tracks {
-		if t.mute || (solo && !t.solo) {
+		if p.only != nil && !p.only[ti] || p.only == nil && (t.mute || (solo && !t.solo)) {
 			continue
 		}
 		busVol, off := p.after(t)
@@ -714,6 +743,15 @@ func (p *Player) mixClip(out []float32, pos int64, n int, t *ptrack, c *PlayerCl
 		data := p.block(s, bn)
 		in := int(off - bn*blockLen)
 		e := min(x+blk, b, x+int64(blockLen-in))
+		if h := p.hole; h.to > h.from && h.track == ti {
+			if x >= h.from && x < h.to {
+				x = min(b, h.to)
+				continue
+			}
+			if x < h.from {
+				e = min(e, h.from)
+			}
+		}
 		if (in+int(e-x))*s.ch > len(data) { // the file could not be read
 			x = e
 			continue
@@ -865,6 +903,14 @@ func (p *Player) ApplyTo(au *ptx.PTXAudio) {
 		}
 	}
 	au.Lines = lines
+	if au.KeepEmpty && au.Mixer != nil { // a project of FLPTX: its empty tracks are not sent anywhere
+		full := map[string]bool{}
+		for _, l := range au.Lines {
+			full[l.Name] = full[l.Name] || len(l.Clips) > 0
+		}
+		au.Lines = slices.DeleteFunc(au.Lines, func(l ptx.AudioLine) bool { return !full[l.Name] })
+		au.Mixer.Tracks = slices.DeleteFunc(au.Mixer.Tracks, func(m ptx.MixTrack) bool { return !full[m.Name] })
+	}
 }
 
 func shift(e ptx.Envelope, db float64) ptx.Envelope {

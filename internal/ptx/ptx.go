@@ -161,6 +161,13 @@ func extractFromData(d []byte) *Result {
 
 // ExtractTempo reads a .ptx file and returns its tempo information.
 func ExtractTempo(path string) (*Result, error) {
+	if IsProject(path) {
+		p, err := ReadProject(path)
+		if err != nil {
+			return nil, err
+		}
+		return &Result{FileName: filepath.Base(path), Events: []TempoEvent{{BPM: p.BPM}}}, nil
+	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err

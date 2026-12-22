@@ -33,3 +33,5 @@ AAC sounds (.m4a, .aac) are read with **aac** by gen2brain and Karpelès Lab Inc
 
 MP3 files are read with **go-mp3** by Hajime Hoshi (https://github.com/hajimehoshi/go-mp3), under the Apache License, version 2.0. A copy is in `internal/mp3/gomp3`,
 with its license; one bug was fixed in it (joint stereo in short blocks, see `internal/frame/frame.go`).
+
+File names in other alphabets are read with **text** by the Go Authors (https://github.com/golang/text, BSD 3-Clause License).

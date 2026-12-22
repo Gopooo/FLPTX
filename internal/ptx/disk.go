@@ -4,6 +4,8 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -75,8 +77,23 @@ func ScanAudioDir(dir string, au *PTXAudio) (DiskScan, error) {
 		return sc, err
 	}
 	reg := map[string]bool{}
+	var blank []*regexp.Regexp
 	for _, f := range au.RegisteredFiles {
-		reg[normName(f)] = true
+		n := normName(f)
+		for _, k := range NameKeys(n) {
+			reg[k] = true
+		}
+		if b := blanked(n); b != nil {
+			blank = append(blank, b)
+		}
+	}
+	known := func(n string) bool {
+		for _, k := range NameKeys(bareName(n)) {
+			if reg[k] {
+				return true
+			}
+		}
+		return slices.ContainsFunc(blank, func(b *regexp.Regexp) bool { return b.MatchString(bareName(n)) })
 	}
 	for _, e := range ents {
 		n := e.Name()
@@ -87,7 +104,7 @@ func ScanAudioDir(dir string, au *PTXAudio) (DiskScan, error) {
 			continue
 		}
 		sc.OnDisk++
-		if !reg[normName(n)] {
+		if !known(n) {
 			sc.NotRegistered = append(sc.NotRegistered, n)
 		}
 	}

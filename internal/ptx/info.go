@@ -110,6 +110,9 @@ func reverse4(s string) string {
 
 // Inspect reads everything the inspector shows. audioDir may be "".
 func Inspect(path, audioDir string) (*Info, error) {
+	if IsProject(path) {
+		return inspectProject(path, audioDir)
+	}
 	in, err := inspect(path, audioDir)
 	if s := ReadSide(path); s != nil && in != nil {
 		s.describe(in)
@@ -235,9 +238,47 @@ func (in *Info) files(d []byte, top []*pblock) {
 			in.Bits = b
 		}
 	}
+	in.place()
+	// where a file that is on no playlist was recorded: its longest region keeps the position
+	best := map[int]int64{}
+	for _, r := range extractRegionDefs(d, top) {
+		if r.fileIndex < 0 || r.fileIndex >= len(in.Files) || in.Files[r.fileIndex].Usage != Unused || r.length <= best[r.fileIndex] {
+			continue
+		}
+		best[r.fileIndex] = r.length
+		f := &in.Files[r.fileIndex]
+		f.Places = nil
+		s := float64(r.start) / sr
+		for s >= 3600 && s-3600 < in.Length+600 { // positions may count from a 01:00:00:00 start
+			s -= 3600
+		}
+		if r.start > 0 && s < 6*3600 {
+			f.Places = []Placement{{"", s, float64(r.length) / sr, false}}
+		}
+	}
+	if in.AudioDir != "" {
+		for i := range in.Files {
+			in.Files[i].Missing = FindAudioFile(in.AudioDir, in.Files[i].Name) == ""
+		}
+	}
+}
+
+func sameAsPrevious(lines []AudioLine, l AudioLine) bool {
+	for i := 1; i < len(lines); i++ {
+		if lines[i].Name == l.Name && lines[i].Channel == l.Channel {
+			p := lines[i-1]
+			return p.Name == l.Name && len(p.Clips) > 0 && len(l.Clips) > 0 && p.Clips[0].File == l.Clips[0].File
+		}
+	}
+	return false
+}
+
+// place finds where each file is on the timeline, and how long the song is.
+func (in *Info) place() {
+	sr := float64(max(in.Audio.SampleRate, 1))
 	at := map[string]int{}
-	for i, n := range names {
-		at[n] = i
+	for i := range in.Files {
+		at[in.Files[i].Name] = i
 	}
 	heard := map[int][][2]float64{}
 	for _, l := range in.Audio.Lines {
@@ -280,36 +321,4 @@ func (in *Info) files(d []byte, top []*pblock) {
 			end = math.Max(end, x[1])
 		}
 	}
-	// where a file that is on no playlist was recorded: its longest region keeps the position
-	best := map[int]int64{}
-	for _, r := range extractRegionDefs(d, top) {
-		if r.fileIndex < 0 || r.fileIndex >= len(in.Files) || in.Files[r.fileIndex].Usage != Unused || r.length <= best[r.fileIndex] {
-			continue
-		}
-		best[r.fileIndex] = r.length
-		f := &in.Files[r.fileIndex]
-		f.Places = nil
-		s := float64(r.start) / sr
-		for s >= 3600 && s-3600 < in.Length+600 { // positions may count from a 01:00:00:00 start
-			s -= 3600
-		}
-		if r.start > 0 && s < 6*3600 {
-			f.Places = []Placement{{"", s, float64(r.length) / sr, false}}
-		}
-	}
-	if in.AudioDir != "" {
-		for i := range in.Files {
-			in.Files[i].Missing = FindAudioFile(in.AudioDir, in.Files[i].Name) == ""
-		}
-	}
-}
-
-func sameAsPrevious(lines []AudioLine, l AudioLine) bool {
-	for i := 1; i < len(lines); i++ {
-		if lines[i].Name == l.Name && lines[i].Channel == l.Channel {
-			p := lines[i-1]
-			return p.Name == l.Name && len(p.Clips) > 0 && len(l.Clips) > 0 && p.Clips[0].File == l.Clips[0].File
-		}
-	}
-	return false
 }

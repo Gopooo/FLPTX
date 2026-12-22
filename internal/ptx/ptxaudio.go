@@ -167,6 +167,7 @@ type PTXAudio struct {
 	SampleRate int
 	Lines      []AudioLine // only lines that contain clips, in PTX order
 	EmptyLines int
+	KeepEmpty  bool // tracks without clips are listed, and are to be shown
 	// Mixer is the session mixer, nil if it could not be read.
 	Mixer *Mixer
 	// GroupsMissing counts clip groups whose content could not be found.
@@ -436,6 +437,9 @@ func ReadPTXAudio(path string) (*PTXAudio, error) { return ReadPTXAudioOpts(path
 
 // ReadPTXAudioOpts is ReadPTXAudio with options.
 func ReadPTXAudioOpts(path string, opt ReadOptions) (*PTXAudio, error) {
+	if IsProject(path) {
+		return readProjectAudio(path)
+	}
 	au, err := readPTXAudio(path, opt)
 	if s := ReadSide(path); s != nil {
 		s.addTo(au)
@@ -618,7 +622,7 @@ func PackLanes(clips []AudioClip) [][]AudioClip {
 }
 
 // FindAudioFile looks for a media file by name inside dir (case-insensitive,
-// extension-insensitive), returning the full path or "".
+// extension-insensitive, whatever became of its accents), returning the full path or "".
 func FindAudioFile(dir, registered string) string {
 	if dir == "" || registered == "" {
 		return ""
@@ -636,7 +640,8 @@ func FindAudioFile(dir, registered string) string {
 	if err != nil {
 		return ""
 	}
-	stem := strings.ToLower(strings.TrimSpace(strings.TrimSuffix(base, filepath.Ext(base))))
+	stem := bareName(base)
+	blank, close := blanked(stem), []string{}
 	for _, e := range ents {
 		n := e.Name()
 		switch strings.ToLower(filepath.Ext(n)) {
@@ -644,9 +649,15 @@ func FindAudioFile(dir, registered string) string {
 		default:
 			continue
 		}
-		if strings.ToLower(strings.TrimSpace(strings.TrimSuffix(n, filepath.Ext(n)))) == stem {
+		if sameName(bareName(n), stem) {
 			return filepath.Join(dir, n)
 		}
+		if blank != nil && blank.MatchString(bareName(n)) {
+			close = append(close, n)
+		}
+	}
+	if len(close) == 1 { // with several, there is no telling which
+		return filepath.Join(dir, close[0])
 	}
 	return ""
 }

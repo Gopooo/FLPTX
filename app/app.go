@@ -34,6 +34,11 @@ type App struct {
 	player    *stems.Player
 	playerFor string // the session the player was opened for
 	editsFile string // where its edits are kept
+
+	projMu sync.Mutex // the project file
+	rev    int
+	recMu  sync.Mutex
+	rec    *recording
 }
 
 func newApp() *App { return &App{cfg: convert.LoadSettings(convert.SettingsPath())} }
@@ -42,7 +47,7 @@ func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 	runtime.OnFileDrop(ctx, func(x, y int, paths []string) {
 		if len(paths) > 0 {
-			runtime.EventsEmit(ctx, "dropped", paths[0])
+			runtime.EventsEmit(ctx, "dropped", paths[0], x, y)
 		}
 	})
 }
@@ -57,6 +62,13 @@ func (a *App) domReady(ctx context.Context) {
 }
 
 func (a *App) beforeClose(ctx context.Context) bool {
+	a.recMu.Lock()
+	if a.rec != nil { // the take stays with the unused ones
+		a.rec.w.Close()
+		a.rec = nil
+	}
+	a.recMu.Unlock()
+	a.saveProject()
 	convert.SaveSettings(convert.SettingsPath(), a.cfg)
 	return false
 }
@@ -79,6 +91,7 @@ type Loaded struct {
 	Name    string
 	Summary string
 	Error   string
+	Project bool   // a project of FLPTX
 	FL      bool   // an FL Studio project
 	Warn    string // what of it is not there
 	Key     string // changes when what was prepared changes
@@ -89,7 +102,7 @@ type Loaded struct {
 // PickSession asks for a .ptx or a zipped session.
 func (a *App) PickSession() Loaded {
 	p, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{Title: "Choose a Pro Tools session or an FL Studio project",
-		Filters: []runtime.FileFilter{{DisplayName: "Sessions and projects (*.ptx, *.flp, *.zip)", Pattern: "*.ptx;*.flp;*.zip"}}})
+		Filters: []runtime.FileFilter{{DisplayName: "Sessions and projects (*.ptx, *.flp, *.flptx, *.zip)", Pattern: "*.ptx;*.flp;*.flptx;*.zip"}}})
 	if err != nil || p == "" {
 		return Loaded{}
 	}
@@ -107,9 +120,18 @@ func (a *App) PickProjectFolder() Loaded {
 
 // Load reads a session (.ptx, project folder or .zip).
 func (a *App) Load(p string) Loaded {
+	a.saveProject() // the one that is open
 	given := p
 	if strings.EqualFold(filepath.Ext(p), ".flp") {
 		return a.loadFLP(p)
+	}
+	if st, err := os.Stat(p); err == nil && st.IsDir() { // the folder of a project
+		if l, _ := filepath.Glob(filepath.Join(p, "*"+ptx.ProjectExt)); len(l) == 1 {
+			p = l[0]
+		}
+	}
+	if ptx.IsProject(p) {
+		return a.loadProject(p)
 	}
 	if strings.EqualFold(filepath.Ext(p), ".zip") {
 		dir, err := convert.OpenZip(p)
@@ -117,6 +139,9 @@ func (a *App) Load(p string) Loaded {
 			return Loaded{Path: p, Error: "Could not use the zip:\n" + err.Error()}
 		}
 		p = dir
+		if l, _ := filepath.Glob(filepath.Join(p, "*"+ptx.ProjectExt)); len(l) == 1 {
+			return a.loadProject(l[0])
+		}
 	}
 	src, err := convert.Resolve(p)
 	if err != nil {
@@ -400,9 +425,10 @@ func (a *App) StemsFL(edited bool) string {
 // edited is set.
 func (a *App) ToProTools(edited bool) string {
 	src, find := a.src, a.find
-	if src.FLP == "" {
+	if src.FLP == "" && !src.Project {
 		return "Open an FL Studio project first."
 	}
+	edited = edited || src.Project
 	var edit func(*ptx.PTXAudio)
 	if edited {
 		a.mu.Lock()
@@ -413,7 +439,7 @@ func (a *App) ToProTools(edited bool) string {
 		}
 		edit = p.ApplyTo
 	}
-	out, err := runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{Title: "Where should the Pro Tools session go? A folder is made for it", DefaultDirectory: filepath.Dir(src.FLP), CanCreateDirectories: true})
+	out, err := runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{Title: "Where should the Pro Tools session go? A folder is made for it", DefaultDirectory: filepath.Dir(src.Given()), CanCreateDirectories: true})
 	if err != nil || out == "" {
 		return ""
 	}
@@ -422,6 +448,9 @@ func (a *App) ToProTools(edited bool) string {
 		var err error
 		if edited {
 			name := strings.TrimSuffix(filepath.Base(src.PTX), filepath.Ext(src.PTX)) + " - edited"
+			if src.Project {
+				name = strings.TrimSuffix(name, " - edited") + " - Pro Tools"
+			}
 			session, text, err = convert.SaveSession(src.PTX, convert.AudioDirFor(src.PTX, ""), out, name, edit, step)
 		} else {
 			session, text, err = convert.ToPTX(src.FLP, find, convert.RenderDir(cacheDir(), src.FLP), out, step)
@@ -629,6 +658,21 @@ func (a *App) PlayerChunk(pos, n int) stems.PlayerChunk {
 	return stems.PlayerChunk{}
 }
 
+// PlayerListen chooses the tracks that are heard for now. None: back to the mix.
+func (a *App) PlayerListen(on []bool) {
+	if p := a.thePlayer(); p != nil {
+		p.Listen(on)
+	}
+}
+
+// PlayerPeaks gives the waveforms of the sources that came without.
+func (a *App) PlayerPeaks(src []int) [][]string {
+	if p := a.thePlayer(); p != nil {
+		return p.Peaks(src)
+	}
+	return nil
+}
+
 // PlayerSet changes a track's mute, solo, volume (dB) and pan.
 func (a *App) PlayerSet(track int, mute, solo bool, vol, pan float64) {
 	if p := a.thePlayer(); p != nil {
@@ -664,6 +708,9 @@ func (a *App) editsPath() string {
 
 // PlayerEdits gives the edits kept for this session, "" when there are none.
 func (a *App) PlayerEdits() string {
+	if a.src.Project {
+		return ""
+	}
 	b, err := os.ReadFile(a.editsFile)
 	if err != nil {
 		return ""
@@ -673,6 +720,9 @@ func (a *App) PlayerEdits() string {
 
 // PlayerSaveEdits keeps the edits of this session; "" forgets them.
 func (a *App) PlayerSaveEdits(edits string) {
+	if a.src.Project { // they are in the project itself
+		return
+	}
 	p := a.editsFile // the open player's: another session may have been chosen since
 	if p == "" {
 		return

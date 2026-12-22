@@ -23,6 +23,7 @@ type Result struct {
 }
 
 type stem struct {
+	of    string // for old takes: the track they were on
 	name  string
 	lines []ptx.AudioLine // one, or a left and a right line
 }
@@ -32,7 +33,7 @@ func tracks(au *ptx.PTXAudio) []stem {
 	var out []stem
 	for i := 0; i < len(au.Lines); i++ {
 		l := au.Lines[i]
-		if l.Inactive || len(l.Clips) == 0 {
+		if l.Inactive || len(l.Clips) == 0 && !au.KeepEmpty {
 			continue
 		}
 		s := stem{name: l.Name, lines: []ptx.AudioLine{l}}
@@ -89,6 +90,7 @@ func Export(ptxPath, audioDir, outDir string, edit func(*ptx.PTXAudio), progress
 	if edit != nil {
 		edit(au)
 	}
+	au.KeepEmpty = false
 	if audioDir == "" {
 		return Result{}, fmt.Errorf("no Audio Files folder found")
 	}

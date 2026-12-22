@@ -41,12 +41,15 @@ Or, in Terminal: `xattr -cr /Applications/FLPTX.app`
 - **Keeps the volume**: clip gain and volume automation are applied to copies of the clips; the original audio is never changed.
 - **Tidy projects**: beat, lead vocals, doubles, ad-libs and FX each get a colour and are grouped.
 - **Fixes common session problems**: a tempo change left by mistake, mono tracks all panned left, clips hidden in clip groups, damaged files.
-- **Player and editor**: plays the session in a timeline; cut, trim, move, fade, change the gain of clips, bring back unused takes, then send the edit to FL Studio or bounce it. The audio files are never changed.
+- **Player and editor**: plays the session in a timeline; cut, trim, move, fade, change the gain of clips, then send the edit to FL Studio or bounce it. Your session and its audio files are never changed: a session always opens as it was saved.
+- **Old and unused takes**: one button to hear the takes of old playlists on the beat, another for those placed nowhere. Drag one onto a track to use it.
+- **Record** on a beat, see [Recording](#recording).
 - **Bounce**: a quick stereo mix of the session (volumes, automation, pan, edits, no plug-ins), to listen without Pro Tools.
 - **FL Studio to Pro Tools** (experimental): opens an `.flp` in the same editor and writes a real `.ptx` session at 48 kHz, with its sounds. Tested with Pro Tools 12.5. Reads WAV, MP3, M4A, AAC, FLAC, OGG and AIFF.
 - **Notes of FL Studio**: pattern clips show their notes, with a piano roll to look at them. Drums and 808s are played from their samples. Every note is also written to a MIDI file.
 - **With FL Studio on the same PC** (Windows): it can be asked to play the instruments only it has (FLEX, VSTs), and to export stems both dry and with the effects of each mixer track.
 - **Bottom panel** (Ctrl+=): a mixer linked to the tracks, version, tempo, markers, mixer, plug-ins, audio files, and the **unused takes** (double-click one to listen; add them all to a project, muted).
+- **Themes**: twelve, light and dark.
 - **Batch**: convert every session of a folder at once. Zipped sessions open directly.
 
 <p align="center"><img src="docs/img/notes.png" alt="The notes of a pattern" width="820"></p>
@@ -56,6 +59,12 @@ Or, in Terminal: `xattr -cr /Applications/FLPTX.app`
 Projects open in FL Studio 21 and later (an option writes FL Studio 20 projects).
 
 Third-party plug-ins (Waves, FabFilter...) are replaced by FL Studio equivalents, which are approximations. With the *Plug-ins in FL* option, Auto-Tune Artist and Auto-Tune Pro can be loaded as the same VST3 plug-ins instead (Auto-Tune Artist with its settings).
+
+### Recording
+
+**FLPTX Studio** (first screen or File menu) makes a session to record on. Drop a beat on it (its tempo is read from its name when it is there), and other sounds on any track. Add, rename and delete tracks as you like. Takes are clean WAV files (24-bit, 48 kHz) that go to Pro Tools, to FL Studio or out as stems, named and lined up. Do **Mic > Measure the delay** once, so takes land in time, and use the Direct Monitor of your sound card to hear yourself. New and only made for Windows for now. ASIO is not used.
+
+A session is a folder with a `.flptx` file and its `Audio Files`.
 
 ## What it does not do yet
 
