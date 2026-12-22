@@ -16,6 +16,7 @@ Open the **[Releases](../../releases)** page and take the file for your system:
 |---|---|
 | Windows 10 / 11 | `FLPTX-Windows.exe` |
 | Windows (older, or without WebView2) | `FLPTX-Windows-classic.exe` |
+| Windows, only the converter, without a window | `FLPTX-Convert.exe` |
 | macOS (Apple silicon and Intel, 10.15 or later) | `FLPTX-Mac.zip` |
 | Linux | `FLPTX-Linux.tar.gz` |
 
@@ -59,6 +60,22 @@ Or, in Terminal: `xattr -cr /Applications/FLPTX.app`
 Projects open in FL Studio 21 and later (an option writes FL Studio 20 projects).
 
 Third-party plug-ins (Waves, FabFilter...) are replaced by FL Studio equivalents, which are approximations. With the *Plug-ins in FL* option, Auto-Tune Artist and Auto-Tune Pro can be loaded as the same VST3 plug-ins instead (Auto-Tune Artist with its settings).
+
+### Only convert
+
+`FLPTX-Convert.exe` has no window. Drop a `.ptx`, a project folder or a `.zip` on it to get an FL Studio project, or a `.flp` to get a Pro Tools session. The result is next to the file, and nothing is replaced. It also works from a terminal or a script (on Linux: `flptx-convert`, in the same archive as FLPTX):
+
+```
+FLPTX-Convert.exe -tracks "My song.ptx"
+FLPTX-Convert.exe -out D:\Sessions "My beat.flp"
+```
+
+```python
+import subprocess
+subprocess.run(["FLPTX-Convert.exe", "-tracks", "My song.ptx"], check=True)
+```
+
+`-tracks` or `-effects` chooses what goes in the FL Studio project; without them, the choice made in FLPTX is used. `-h` lists the options.
 
 ### Recording
 

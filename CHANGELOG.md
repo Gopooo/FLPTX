@@ -4,6 +4,9 @@ Versioning follows [Semantic Versioning](https://semver.org). While the major
 version is 0, anything may change. Pre-releases are tagged `-alpha.N`, then
 `-beta.N`, then stable.
 
+## 0.11.0-beta.9
+- **FLPTX-Convert**: the converter alone, without a window. Drop files on it, or call it from a terminal or a script. Both ways: `.ptx`, folder or `.zip` to FL Studio, `.flp` to Pro Tools, and `.flptx` to either.
+
 ## 0.11.0-beta.8
 - A Pro Tools session or an FL Studio project always opens as it was saved, without the edits made in FLPTX last time. They can be brought back from the Edit menu, until the next ones. FLPTX Studio sessions are still saved as you go.
 

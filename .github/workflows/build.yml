@@ -41,11 +41,15 @@ jobs:
           go run ./tools/mkres "$V"
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath \
             -ldflags "-s -w -X main.version=$V -H=windowsgui" -o dist/FLPTX-Windows-classic.exe ./cmd/ptx-to-flp
+          go run ./tools/mkres "$V" cmd/flptx-convert/rsrc_windows_amd64.syso
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath \
+            -ldflags "-s -w -X main.version=$V" -o dist/FLPTX-Convert.exe ./cmd/flptx-convert
       - name: Linux
         run: |
           mkdir -p build/FLPTX
           CGO_ENABLED=1 go build -trimpath -tags desktop,production,webkit2_41 \
             -ldflags "-s -w -X main.version=$V" -o build/FLPTX/FLPTX ./app
+          CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$V" -o build/FLPTX/flptx-convert ./cmd/flptx-convert
           cp app/build/icon_256.png build/FLPTX/flptx.png
           cp LICENSE build/FLPTX/
           tar -czf dist/FLPTX-Linux.tar.gz -C build FLPTX
