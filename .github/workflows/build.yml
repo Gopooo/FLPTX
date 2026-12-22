@@ -70,6 +70,9 @@ jobs:
         env:
           CGO_ENABLED: "1"
           MACOSX_DEPLOYMENT_TARGET: "10.15"
+          # the window library uses it on macOS 11 and later; weak, so that 10.15 still starts
+          CGO_LDFLAGS: "-weak_framework UniformTypeIdentifiers"
+          CGO_LDFLAGS_ALLOW: "-weak_framework"
         run: |
           mkdir -p build dist
           GOARCH=arm64 CC="clang -arch arm64" go build -trimpath -tags desktop,production \
